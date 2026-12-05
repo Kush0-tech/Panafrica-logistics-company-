@@ -121,7 +121,7 @@ html.loading{overflow:hidden}
 .mcard:hover img{transform:scale(1.06)}
 .mcard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,31,24,.05) 25%,rgba(16,31,24,.94))}
 .mcard div{padding:22px}
-.mcard>div{margin:14px;padding:18px 20px;border:1px solid rgba(235,225,203,.34);border-radius:18px;background:rgba(16,31,24,.42);backdrop-filter:blur(18px) saturate(155%);-webkit-backdrop-filter:blur(18px) saturate(155%)}
+.mcard:not(.metric-only)>div{margin:14px;padding:18px 20px;border:1px solid rgba(235,225,203,.30);border-radius:18px;background:rgba(16,31,24,.12);backdrop-filter:blur(7px) saturate(125%);-webkit-backdrop-filter:blur(7px) saturate(125%)}
 .mcard.metric-only{min-height:290px;display:flex;align-items:center;color:var(--fg);background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.22));backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 24px 60px -30px rgba(0,0,0,.3)}
 .mcard.metric-only::before{display:none}
 .mcard.metric-only>div{margin:0;width:100%;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -358,7 +358,7 @@ footer{padding-block:44px 56px}
       <article class="mcard sm rv" data-info="bricks" role="button" tabindex="0"><img data-slot="wheels" src="assets/wheels.jpg" alt="Heavy truck wheels"><div><div class="l">Bricks</div><p>Heavy loads stacked and secured for the road.</p></div></article>
       <article class="mcard sm rv" data-info="cement" role="button" tabindex="0"><img data-slot="warehouse" src="assets/warehouse.jpg" alt="Loading at the depot"><div><div class="l">Cement</div><p>Kept dry, counted and delivered to your site.</p></div></article>
       <article class="mcard sm rv" data-info="windows" role="button" tabindex="0"><img data-slot="scan2" src="assets/scan2.jpg" alt="Checking a load"><div><div class="l">Windows</div><p>Shifting windows and fragile items handled with care.</p></div></article>
-      <article class="mcard sm rv" data-info="materials" role="button" tabindex="0"><img data-slot="road" src="assets/road.jpg" alt="PanaAfrica truck on the road"><div><div class="l">Building materials</div><p>Everything your build needs, moved in one trip.</p></div></article>
+      <article class="mcard sm rv" data-info="materials" role="button" tabindex="0"><img data-slot="road" src="https://images.pexels.com/photos/36298868/pexels-photo-36298868.jpeg?cs=srgb&dl=pexels-amos-getanda-244415932-36298868.jpg&fm=jpg" alt="African wide-load truck transporting freight on an open highway"><div><div class="l">Building materials</div><p>Everything your build needs, moved in one trip.</p></div></article>
       <article class="mcard sm rv" data-info="hire" role="button" tabindex="0"><img data-slot="cab" src="assets/cab.jpg" alt="PanaAfrica truck cab"><div><div class="l">Truck hire</div><p>Hire a PanaAfrica truck for your own job.</p></div></article>
     </div>
   </section>
@@ -422,7 +422,7 @@ footer{padding-block:44px 56px}
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="m-card">
     <button class="m-x" id="mX" type="button" aria-label="Close">&times;</button>
-    <div class="m-media"><img id="mImg" alt=""><video id="mVid" muted loop playsinline></video></div>
+    <div class="m-media"><img id="mImg" alt=""><video id="mVid" muted loop playsinline autoplay preload="metadata"></video></div>
     <div class="m-body"><h3 id="mTitle"></h3><div id="mText"></div><div class="cta"><a class="btn" data-wa href="#quote" target="_blank" rel="noopener">Message us on WhatsApp</a></div></div>
   </div>
 </div>
@@ -499,7 +499,7 @@ footer{padding-block:44px 56px}
 
   /* moving-truck preloader: everything is loaded before the page opens */
   const IMGS = ['road', 'wheels', 'cab', 'warehouse', 'scan', 'scan2', 'worker', 'driver', 'aerial', 'sunset']; let imgDone = 0;
-  IMGS.forEach(id => { const m = new Image(); m.onload = m.onerror = () => imgDone++; m.src = `assets/${id}.jpg`; });
+  IMGS.forEach(id => { const m = new Image(); m.onload = m.onerror = () => imgDone++; m.src = id === 'road' ? ROAD_PHOTO : `assets/${id}.jpg`; });
   const pre = $('#pre'), preBar = $('#preBar'), preTruck = $('#preTruck'), preTxt = $('#preTxt');
   root.classList.add('loading');
   const t0 = performance.now(); let shown = 0;
@@ -543,6 +543,8 @@ footer{padding-block:44px 56px}
   $('#parts').innerHTML = PARTS.map((p, i) => `<div class="part-i"><b>0${i + 1}</b><div><strong>${p[0]}</strong><br><span>${p[1]}</span></div></div>`).join('');
   const pi = $$('.part-i'), ex = $('#explode'); let exStage = -1;
 
+  /* Pexels: Amos Getanda, free-use African wide-load truck photo (photo 36298868). */
+  const ROAD_PHOTO = 'https://images.pexels.com/photos/36298868/pexels-photo-36298868.jpeg?cs=srgb&dl=pexels-amos-getanda-244415932-36298868.jpg&fm=jpg';
   /* spiral services */
   const SV = [
     ['road', 'Anywhere in Zimbabwe', 'Deliveries to any part of the country.'],
@@ -559,7 +561,7 @@ footer{padding-block:44px 56px}
   SV.forEach((s, i) => {
     const r = .33 + .08 * i / (SV.length - 1), a = i * .7, t = document.createElement('div'); t.className = 'tile';
     t.style.left = (50 + r * 100 * Math.cos(a)) + '%'; t.style.top = (50 + r * 100 * Math.sin(a)) + '%';
-    t.innerHTML = `<img data-slot="${s[0]}" src="assets/${s[0]}.jpg" alt="${s[1]}">`; spRot.appendChild(t); tiles.push(t);
+    t.innerHTML = `<img data-slot="${s[0]}" src="${s[0] === "road" ? ROAD_PHOTO : "assets/" + s[0] + ".jpg"}" alt="${s[1]}">`; spRot.appendChild(t); tiles.push(t);
   });
   let spA = -1;
   const setSp = i => {
@@ -624,6 +626,18 @@ footer{padding-block:44px 56px}
     hire: ['Truck hire', 'cab', 'loop-sunset', '<p>You can hire PanaAfrica for your own transport needs. Message us with the job and the date.</p>']
   };
   const modal = $('#modal'), mVid = $('#mVid'); let lastFocus = null;
+  /* Every site video is muted, inline and autoplay-enabled; start clips as they enter view. */
+  $('.loop').forEach(v => {
+    v.autoplay = true; v.muted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute('autoplay', ''); v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    const play = () => { if (v.isConnected) v.play().catch(() => {}); };
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) play(); else v.pause(); }), { threshold: .12 });
+      observer.observe(v);
+    } else play();
+  });
+  mVid.autoplay = true; mVid.muted = true; mVid.loop = true; mVid.playsInline = true;
+  mVid.setAttribute('autoplay', ''); mVid.setAttribute('playsinline', '');
   const slotSrc = id => ($(`[data-slot="${id}"]`) || {}).src || `assets/${id}.jpg`;
   const openInfo = k => {
     const d = INFO[k]; if (!d) return; lastFocus = document.activeElement;
