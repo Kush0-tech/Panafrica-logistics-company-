@@ -24,15 +24,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap">
 <style>
 /* Concept: Horchata Cream 60%, Loden Green 30%, Pachino Red 10%. Pinned scroll stories driven by frame sequences. Dark mode swaps the cream ground for deep green. */
-:root{--cream:#EBE1CB;--green:#264A39;--red:#F0422A;--ink:#FFF8EC;
-  --bg:#EBE1CB;--fg:#1D382B;--dim:rgba(29,56,43,.78);--edge:rgba(38,74,57,.24);--glass-a:rgba(255,255,255,.6);--glass-b:rgba(255,255,255,.2);--band:#264A39;--field:rgba(255,255,255,.55);--r:24px;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101F18;--fg:#EBE1CB;--dim:rgba(235,225,203,.78);--edge:rgba(235,225,203,.22);--glass-a:rgba(235,225,203,.13);--glass-b:rgba(235,225,203,.03);--band:#1B3629;--field:rgba(0,0,0,.25);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101F18;--fg:#EBE1CB;--dim:rgba(235,225,203,.78);--edge:rgba(235,225,203,.22);--glass-a:rgba(235,225,203,.13);--glass-b:rgba(235,225,203,.03);--band:#1B3629;--field:rgba(0,0,0,.25);color-scheme:dark}
+:root{--cream:#EBE1CB;--green:#264A39;--red:#D9523C;--ink:#FFF8EC;
+  --bg:#EBE1CB;--fg:#1D382B;--dim:rgba(29,56,43,.78);--edge:rgba(38,74,57,.24);--glass-a:rgba(255,255,255,.6);--glass-b:rgba(255,255,255,.2);--band:#264A39;--field:rgba(255,255,255,.55);--gb:rgba(246,240,224,.92);--r:24px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101F18;--fg:#EBE1CB;--dim:rgba(235,225,203,.78);--edge:rgba(235,225,203,.22);--glass-a:rgba(235,225,203,.13);--glass-b:rgba(235,225,203,.03);--band:#1B3629;--field:rgba(0,0,0,.25);--gb:rgba(27,54,41,.92);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101F18;--fg:#EBE1CB;--dim:rgba(235,225,203,.78);--edge:rgba(235,225,203,.22);--glass-a:rgba(235,225,203,.13);--glass-b:rgba(235,225,203,.03);--band:#1B3629;--field:rgba(0,0,0,.25);--gb:rgba(27,54,41,.92);color-scheme:dark}
+[hidden]{display:none!important}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-.band{--fg:var(--cream);--dim:rgba(235,225,203,.8);--edge:rgba(235,225,203,.26);--glass-a:rgba(235,225,203,.14);--glass-b:rgba(235,225,203,.03);--field:rgba(0,0,0,.25);background:var(--band);color:var(--fg)}
+.band{--fg:var(--cream);--dim:rgba(235,225,203,.8);--edge:rgba(235,225,203,.26);--glass-a:rgba(235,225,203,.14);--glass-b:rgba(235,225,203,.03);--field:rgba(0,0,0,.25);--gb:rgba(16,31,24,.62);background:var(--band);color:var(--fg)}
 h1,h2,h3{font-family:Sora,system-ui,sans-serif;letter-spacing:-.025em;line-height:1.05;text-wrap:balance;margin:0}
 h2{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:700}
 h3{font-size:1.15rem;font-weight:600}
@@ -51,6 +52,33 @@ img,video,canvas{display:block;max-width:100%}
 .tall{position:relative}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 
+/* Preloader */
+html.loading{overflow:hidden}
+.pre{position:fixed;inset:0;z-index:100;background:var(--bg);color:var(--green);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+:root[data-theme="dark"] .pre{color:var(--cream)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pre{color:var(--cream)}}
+.pre.done{opacity:0;visibility:hidden}
+.pre-in{width:min(420px,calc(100% - 48px));display:grid;gap:12px;justify-items:center}
+.pre-lane{position:relative;width:100%;height:84px}
+.pre-truck{position:absolute;bottom:0;left:0;width:112px;height:auto}
+.pre-road{width:100%;height:6px;border-radius:3px;background:var(--edge);overflow:hidden}
+.pre-road i{display:block;height:100%;width:0;background:var(--red)}
+.pre p{font-weight:600;font-size:.9rem;color:var(--dim)}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
+/* Modal */
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(10,20,15,.74)}
+.m-card{position:relative;width:min(780px,100%);max-height:calc(100svh - 32px);overflow:auto;padding:16px;background:var(--bg);color:var(--fg);border:1px solid var(--edge);border-radius:var(--r);animation:pop .35s cubic-bezier(.3,.8,.3,1)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.m-x{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:var(--red);color:var(--ink);font-size:1.3rem;cursor:pointer;line-height:1}
+.m-media{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m-media img,.m-media video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:#0b1510}
+.m-body{padding:18px 6px 6px;display:grid;gap:10px}
+.m-body h3{font-size:1.6rem;font-weight:800}
+.m-body ul{margin:0;padding-left:1.1rem;color:var(--dim)}
+.m-body li{margin:4px 0}
+.m-body a:not(.btn){color:var(--red);font-weight:700}
+.mcard[data-info]{cursor:pointer}
+.more{position:absolute;top:14px;right:14px;padding:.3rem .7rem;border-radius:999px;background:rgba(16,31,24,.6);color:var(--cream);font-size:.75rem;font-weight:600;border:1px solid rgba(235,225,203,.35)}
 /* Nav */
 .nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:25;padding-top:12px}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;padding:9px 10px 9px 18px;border-radius:999px;color:var(--fg)}
@@ -72,7 +100,7 @@ img,video,canvas{display:block;max-width:100%}
 .stage-card{padding:22px 24px;display:grid;gap:8px;min-height:132px}
 .stage-card .k{font:700 1.25rem Sora,sans-serif}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.frame{position:relative;z-index:1;height:min(78vh,720px);height:min(78svh,720px);aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:1px solid var(--edge);box-shadow:0 40px 100px -30px rgba(0,0,0,.7),0 0 0 8px rgba(235,225,203,.08)}
+.frame{background:#0b1510;position:relative;z-index:1;height:min(78vh,720px);height:min(78svh,720px);aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:1px solid var(--edge);box-shadow:0 40px 100px -30px rgba(0,0,0,.7),0 0 0 8px rgba(235,225,203,.08)}
 .frame canvas{width:100%;height:100%;object-fit:cover}
 .stages{list-style:none;margin:0;padding:0;display:grid;gap:4px;justify-self:start;max-width:270px;position:relative;z-index:2}
 .stages li{display:flex;gap:12px;align-items:center;padding:7px 12px;border-radius:14px;color:var(--dim);font-size:.9rem;opacity:.55;transition:all .4s;border:1px solid transparent}
@@ -116,17 +144,20 @@ img,video,canvas{display:block;max-width:100%}
 .sp-card .k{font:800 1.5rem Sora,sans-serif}
 .sp-count{font:700 .8rem Sora,sans-serif;color:var(--red);letter-spacing:.12em}
 .sp-stage{position:relative;width:min(92vw,74vh,700px);aspect-ratio:1;justify-self:center}
-.sp-rot{position:absolute;inset:0;border-radius:50%;border:1px dashed var(--edge)}
-.tile{position:absolute;width:19%;aspect-ratio:1;margin:-9.5% 0 0 -9.5%;border-radius:50%;overflow:hidden;border:2px solid var(--edge);transition:border-color .4s,box-shadow .4s,opacity .4s;opacity:.65}
+.sp-rot{position:absolute;inset:0;will-change:transform}
+.tile{position:absolute;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;overflow:hidden;border:2px solid var(--edge);opacity:.6;transition:opacity .4s,border-color .4s,box-shadow .4s}
 .tile img{width:100%;height:100%;object-fit:cover}
-.tile.on{opacity:1;border-color:var(--red);box-shadow:0 0 0 6px rgba(240,66,42,.25),0 20px 50px -10px rgba(0,0,0,.6);z-index:3}
+.tile.on{opacity:1;border-color:var(--red);box-shadow:0 0 0 5px rgba(217,82,60,.25)}
+.sp-big{position:absolute;left:50%;top:50%;width:50%;aspect-ratio:1;margin:-25% 0 0 -25%;border-radius:50%;overflow:hidden;border:3px solid var(--red);box-shadow:0 30px 70px -20px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.3,.8,.3,1),opacity .3s}
+.sp-big.swap{transform:scale(.55);opacity:.3}
+.sp-big img{width:100%;height:100%;object-fit:cover}
 
 /* Cinematic */
 .cine{height:260vh}
 .cine .pin{display:grid;place-items:center;background:var(--band)}
 .cine-bg{position:absolute;inset:0;clip-path:circle(calc(6% + 94%*var(--p,0)) at 50% 50%);will-change:clip-path}
-.cine-bg img{width:100%;height:100%;object-fit:cover;filter:blur(30px) brightness(.55) saturate(1.1);transform:scale(1.25)}
-.cine-bg::after{content:"";position:absolute;inset:0;background:var(--band);opacity:.55}
+.cine-bg img{width:100%;height:100%;object-fit:cover}
+.cine-bg::after{content:"";position:absolute;inset:0;background:var(--band);opacity:.72}
 .cine-frame{position:relative;height:min(76vh,700px);height:min(76svh,700px);aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:1px solid var(--edge);box-shadow:0 40px 120px -30px rgba(0,0,0,.8);transform:scale(calc(.8 + .2*var(--p,0)))}
 .cine-frame video{width:100%;height:100%;object-fit:cover}
 .cine h2{position:absolute;z-index:2;font-size:clamp(2.4rem,7.5vw,6.4rem);font-weight:800;line-height:.95;pointer-events:none;color:var(--cream)}
@@ -143,6 +174,12 @@ img,video,canvas{display:block;max-width:100%}
 .role{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--dim)}
 .ph{font-weight:700;color:var(--fg);text-decoration:none;font-size:1.05rem}
 
+.cl{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:end;margin-bottom:44px}
+.cl .head{margin:0}
+.clip{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--edge);aspect-ratio:16/10;background:#0b1510}
+.clip video{width:100%;height:100%;object-fit:cover}
+.mcard.sm{min-height:290px}
+.mcard.sm .l{font:800 1.45rem Sora,sans-serif;margin-top:0}
 /* Quote */
 .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
 .clist{display:grid;gap:12px;margin-top:24px}
@@ -180,6 +217,18 @@ footer{padding-block:44px 56px}
 
 @media (max-width:860px){
   .nav-links{display:none}
+  .glass{background:var(--gb);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .cine-bg{clip-path:none;opacity:var(--p,0)}
+  .hero{height:440vh}.explode{height:330vh}.spiral{height:300vh}.cine{height:210vh}
+  .cl{grid-template-columns:1fr}
+  .explode .pin>div:last-child p{display:none}
+  .explode h2{font-size:1.5rem}
+  .xwrap{padding:6px}
+  .parts{gap:4px;margin-top:8px}
+  .part-i{padding:8px 12px;grid-template-columns:28px 1fr}
+  .part-i strong{font-size:.92rem}
+  .part-i:not(.on) span{display:none}
+  .m-body h3{font-size:1.3rem}
   .hero .pin{display:block;padding:0}
   .ring,.badge{display:none}
   .frame{position:absolute;inset:0;height:100%;aspect-ratio:auto;border-radius:0;border:0;box-shadow:none}
@@ -201,6 +250,24 @@ footer{padding-block:44px 56px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 
+<div class="pre" id="pre" role="status" aria-live="polite">
+  <div class="pre-in">
+    <div class="pre-lane">
+      <svg class="pre-truck" id="preTruck" viewBox="0 0 220 90" aria-hidden="true">
+        <rect x="4" y="12" width="140" height="50" rx="6" fill="currentColor"/>
+        <rect x="4" y="46" width="140" height="8" fill="#D9523C"/>
+        <path d="M150 62V24Q150 18 156 18H182Q188 18 192 24L212 44Q216 48 216 54V62Z" fill="currentColor"/>
+        <path d="M158 26H182L198 44H158Z" fill="#EBE1CB" opacity=".85"/>
+        <g class="wheel"><circle cx="36" cy="68" r="13" fill="#101F18"/><circle cx="36" cy="68" r="5" fill="#EBE1CB"/><path d="M36 56V80M24 68H48" stroke="#EBE1CB" stroke-width="2"/></g>
+        <g class="wheel"><circle cx="76" cy="68" r="13" fill="#101F18"/><circle cx="76" cy="68" r="5" fill="#EBE1CB"/><path d="M76 56V80M64 68H88" stroke="#EBE1CB" stroke-width="2"/></g>
+        <g class="wheel"><circle cx="186" cy="68" r="13" fill="#101F18"/><circle cx="186" cy="68" r="5" fill="#EBE1CB"/><path d="M186 56V80M174 68H198" stroke="#EBE1CB" stroke-width="2"/></g>
+      </svg>
+    </div>
+    <div class="pre-road"><i id="preBar"></i></div>
+    <p id="preTxt">Loading PanaAfrica 0%</p>
+  </div>
+</div>
+
 <header class="nav">
   <div class="wrap">
     <div class="nav-in glass">
@@ -218,28 +285,25 @@ footer{padding-block:44px 56px}
   <!-- HERO: frame sequence plays with scroll, captions follow the footage -->
   <section class="tall hero band" id="hero" aria-label="PanaAfrica Logistics at work">
     <div class="pin">
-      <div class="ring" aria-hidden="true"></div>
       <div class="h-left">
-        <span class="eyebrow">Bulawayo · Anywhere in Zimbabwe</span>
         <h1>Family-owned freight, <em class="pill">in motion.</em></h1>
         <div class="glass stage-card" aria-live="polite"><span class="k" id="stK"></span><p id="stD"></p></div>
         <div class="cta"><a class="btn" data-wa href="#quote" target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="btn ghost" href="#spiral">See our services</a></div>
       </div>
       <div class="frame"><canvas id="hc" width="360" height="640" role="img" aria-label="PanaAfrica trucks, loading and delivery team at work"></canvas></div>
       <ol class="stages" id="stages" aria-label="What the video shows"></ol>
-      <div class="badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="cp" d="M60 60 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0"/></defs><text font-family="Sora,sans-serif" font-weight="700" font-size="11" letter-spacing="2.2" fill="currentColor"><textPath href="#cp">BULAWAYO · FAMILY OWNED · ZIMBABWE · </textPath></text></svg><i>PA</i></div>
-      <span class="scrollhint" id="hint">Scroll to play</span>
+      <span class="scrollhint" id="hint">Loading...</span>
     </div>
   </section>
 
   <!-- METRICS -->
   <section class="wrap sec" id="metrics">
-    <div class="head rv"><span class="eyebrow">Why PanaAfrica</span><h2>A family company that provides for your needs.</h2><p>We produce and provide, and we carry your goods to any part of Zimbabwe.</p></div>
+    <div class="head rv"><h2>A family company that provides for your needs.</h2><p>We produce and provide, and we carry your goods to any part of Zimbabwe.</p></div>
     <div class="mgrid">
-      <article class="mcard rv"><img data-slot="worker" src="assets/worker.jpg" alt="PanaAfrica team member with a tablet" loading="lazy"><div><div class="n" data-count="4">4</div><div class="l">Family leaders</div><p>CEO, secretary and two managers run the company.</p></div></article>
-      <article class="mcard rv"><img data-slot="aerial" src="assets/aerial.jpg" alt="Aerial view of a depot" loading="lazy"><div><div class="n" data-count="1">1</div><div class="l">Base in Bulawayo</div><p>19715 Kelvin East, Bulawayo.</p></div></article>
-      <article class="mcard rv"><img data-slot="wheels" src="assets/wheels.jpg" alt="Heavy truck wheels" loading="lazy"><div><div class="n" data-count="3">3</div><div class="l">Direct phone lines</div><p>Call or WhatsApp the people who run it.</p></div></article>
-      <article class="mcard rv"><img data-slot="sunset" src="assets/sunset.jpg" alt="PanaAfrica truck on the highway at sunset" loading="lazy"><div><div class="n">All</div><div class="l">Of Zimbabwe</div><p>We deliver to any part of the country.</p></div></article>
+      <article class="mcard rv" data-info="leaders" role="button" tabindex="0"><img data-slot="worker" src="assets/worker.jpg" alt="PanaAfrica team member with a tablet"><div><div class="n" data-count="4">4</div><div class="l">Family leaders</div><p>CEO, secretary and two managers run the company.</p></div></article>
+      <article class="mcard rv" data-info="base" role="button" tabindex="0"><img data-slot="aerial" src="assets/aerial.jpg" alt="Aerial view of a depot"><div><div class="n" data-count="1">1</div><div class="l">Base in Bulawayo</div><p>19715 Kelvin East, Bulawayo.</p></div></article>
+      <article class="mcard rv" data-info="lines" role="button" tabindex="0"><img data-slot="wheels" src="assets/wheels.jpg" alt="Heavy truck wheels"><div><div class="n" data-count="3">3</div><div class="l">Direct phone lines</div><p>Call or WhatsApp the people who run it.</p></div></article>
+      <article class="mcard rv" data-info="zim" role="button" tabindex="0"><img data-slot="sunset" src="assets/sunset.jpg" alt="PanaAfrica truck on the highway at sunset"><div><div class="n">All</div><div class="l">Of Zimbabwe</div><p>We deliver to any part of the country.</p></div></article>
     </div>
   </section>
 
@@ -248,7 +312,6 @@ footer{padding-block:44px 56px}
     <div class="pin">
       <div class="glass xwrap"><canvas id="xc" width="688" height="402" role="img" aria-label="A closed truck becomes a see-through view of the cargo inside"></canvas></div>
       <div>
-        <span class="eyebrow">Explode view</span>
         <h2>See inside every load.</h2>
         <p style="margin-top:12px">Scroll to open the truck and follow your goods from sealed doors to a safe delivery.</p>
         <div class="parts" id="parts"></div>
@@ -260,12 +323,11 @@ footer{padding-block:44px 56px}
   <section class="tall spiral" id="spiral" aria-label="Services spiral">
     <div class="pin">
       <div class="sp-text">
-        <span class="eyebrow">Spiral view</span>
-        <h2>Nine ways we move you.</h2>
+        <h2>What we do.</h2>
         <div class="glass sp-card"><span class="sp-count" id="spN"></span><span class="k" id="spK"></span><p id="spD"></p></div>
         <div class="cta"><a class="btn" data-wa href="#quote" target="_blank" rel="noopener">Ask about this service</a></div>
       </div>
-      <div class="sp-stage"><div class="sp-rot" id="spRot"></div></div>
+      <div class="sp-stage"><div class="sp-rot" id="spRot"></div><div class="sp-big" id="spBig"><img id="spImg" alt=""></div></div>
     </div>
   </section>
 
@@ -282,13 +344,16 @@ footer{padding-block:44px 56px}
 
   <!-- WHAT WE CARRY -->
   <section class="wrap sec" id="carry">
-    <div class="head rv"><span class="eyebrow">What we carry</span><h2>Building loads, handled properly.</h2><p>Hire us for your own transport needs, or send us your load.</p></div>
-    <div class="fgrid">
-      <article class="glass fcard rv"><span class="t">Bricks</span><p>Heavy loads stacked and secured for the road.</p></article>
-      <article class="glass fcard rv"><span class="t">Cement</span><p>Kept dry, counted and delivered to your site.</p></article>
-      <article class="glass fcard rv"><span class="t">Windows</span><p>Shifting windows and fragile items handled with care.</p></article>
-      <article class="glass fcard rv"><span class="t">Building materials</span><p>Everything your build needs, moved in one trip.</p></article>
-      <article class="glass fcard rv"><span class="t">Truck hire</span><p>Hire a PanaAfrica truck for your own job.</p></article>
+    <div class="cl rv">
+      <div class="head"><h2>Building loads, handled properly.</h2><p>Hire us for your own transport needs, or send us your load.</p></div>
+      <figure class="clip"><video class="loop" src="assets/loop-warehouse.mp4" poster="assets/warehouse.jpg" muted loop playsinline preload="none" aria-label="Loading a truck at the depot"></video></figure>
+    </div>
+    <div class="mgrid">
+      <article class="mcard sm rv" data-info="bricks" role="button" tabindex="0"><img data-slot="wheels" src="assets/wheels.jpg" alt="Heavy truck wheels"><div><div class="l">Bricks</div><p>Heavy loads stacked and secured for the road.</p></div></article>
+      <article class="mcard sm rv" data-info="cement" role="button" tabindex="0"><img data-slot="warehouse" src="assets/warehouse.jpg" alt="Loading at the depot"><div><div class="l">Cement</div><p>Kept dry, counted and delivered to your site.</p></div></article>
+      <article class="mcard sm rv" data-info="windows" role="button" tabindex="0"><img data-slot="scan2" src="assets/scan2.jpg" alt="Checking a load"><div><div class="l">Windows</div><p>Shifting windows and fragile items handled with care.</p></div></article>
+      <article class="mcard sm rv" data-info="materials" role="button" tabindex="0"><img data-slot="road" src="assets/road.jpg" alt="PanaAfrica truck on the road"><div><div class="l">Building materials</div><p>Everything your build needs, moved in one trip.</p></div></article>
+      <article class="mcard sm rv" data-info="hire" role="button" tabindex="0"><img data-slot="cab" src="assets/cab.jpg" alt="PanaAfrica truck cab"><div><div class="l">Truck hire</div><p>Hire a PanaAfrica truck for your own job.</p></div></article>
     </div>
   </section>
 
@@ -305,7 +370,7 @@ footer{padding-block:44px 56px}
 
   <!-- FAMILY -->
   <section class="wrap sec" id="family">
-    <div class="head rv"><span class="eyebrow">Our family</span><h2>The Mabachi family runs PanaAfrica.</h2><p>Talk to the people who run the company.</p></div>
+    <div class="cl rv"><div class="head"><h2>The Mabachi family runs PanaAfrica.</h2><p>Talk to the people who run the company.</p></div><figure class="clip"><video class="loop" src="assets/loop-team.mp4" poster="assets/driver.jpg" muted loop playsinline preload="none" aria-label="PanaAfrica team delivering a parcel"></video></figure></div>
     <div class="fgrid">
       <article class="glass fcard rv"><span class="mono">AM</span><h3>Albert Mabachi</h3><span class="role">CEO</span><span class="ph">077 315 734</span></article>
       <article class="glass fcard rv"><span class="mono">NM</span><h3>Ndawanikwa Mabachi</h3><span class="role">Secretary</span><a class="ph" href="tel:+263783459077">078 345 9077</a></article>
@@ -318,7 +383,6 @@ footer{padding-block:44px 56px}
   <section class="wrap sec" id="quote">
     <div class="split">
       <div class="rv">
-        <span class="eyebrow">Contact</span>
         <h2>Talk to PanaAfrica.</h2>
         <p style="margin-top:16px">Send your load details and we reply with a price. The form prepares a WhatsApp message for you.</p>
         <div class="clist">
@@ -327,6 +391,7 @@ footer{padding-block:44px 56px}
           <a href="https://www.google.com/maps/search/?api=1&query=19715+Kelvin+East+Bulawayo" target="_blank" rel="noopener">19715 Kelvin East, Bulawayo</a>
         </div>
         <div class="socials" id="socials"><a href="#" data-social="instagram">Instagram</a><a href="#" data-social="facebook">Facebook</a></div>
+        <figure class="clip" style="margin-top:26px"><video class="loop" src="assets/loop-sunset.mp4" poster="assets/sunset.jpg" muted loop playsinline preload="none" aria-label="PanaAfrica truck on the highway"></video></figure>
       </div>
       <form class="glass quote rv" id="quoteForm" aria-label="Request a quote">
         <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
@@ -347,6 +412,14 @@ footer{padding-block:44px 56px}
     <p class="kw">Transport Bulawayo · Truck hire Bulawayo · Bricks and cement delivery Zimbabwe · Building materials transport · Window transport · Family-owned logistics company · PanaAfrica</p>
   </div>
 </footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="m-card">
+    <button class="m-x" id="mX" type="button" aria-label="Close">&times;</button>
+    <div class="m-media"><img id="mImg" alt=""><video id="mVid" muted loop playsinline></video></div>
+    <div class="m-body"><h3 id="mTitle"></h3><div id="mText"></div><div class="cta"><a class="btn" data-wa href="#quote" target="_blank" rel="noopener">Message us on WhatsApp</a></div></div>
+  </div>
+</div>
 
 <!-- ADMIN -->
 <div class="adm" id="adm" hidden>
@@ -391,19 +464,48 @@ footer{padding-block:44px 56px}
   const buildWA = () => { const d = new FormData(form), v = k => (d.get(k) || '').toString().trim() || '-'; wa.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(['Hello PanaAfrica Logistics, I need a quote.', `Name: ${v('name')}`, `Phone: ${v('phone')}`, `Pickup: ${v('pickup')}`, `Drop-off: ${v('dropoff')}`, `Load: ${v('cargo')}`, `Date: ${v('date')}`].join('\n'))}`; };
   form.addEventListener('input', buildWA); form.addEventListener('submit', e => { e.preventDefault(); buildWA(); }); buildWA();
 
-  /* frame sequence player: crossfades neighbouring frames so scrubbing looks smooth */
-  const seq = (dir, n, cv) => {
-    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, im = []; let last = -1;
-    for (let i = 1; i <= n; i++) { const m = new Image(); m.onload = () => { last = -1; }; m.src = `assets/${dir}/${dir}${String(i).padStart(3, '0')}.webp`; im.push(m); }
-    const get = i => { for (let k = Math.min(i, n - 1); k >= 0; k--) { const m = im[k]; if (m.complete && m.naturalWidth) return m; } return null; };
-    return t => {
-      if (Math.abs(t - last) < 1e-4) return; last = t;
-      const f = clamp(t) * (n - 1), i = Math.floor(f), a = f - i, A = get(i); if (!A) return;
-      ctx.globalAlpha = 1; ctx.drawImage(A, 0, 0, W, H);
-      const B = i + 1 < n ? get(i + 1) : null; if (B && B !== A && a > .03) { ctx.globalAlpha = a; ctx.drawImage(B, 0, 0, W, H); ctx.globalAlpha = 1; }
+  /* frame sequences: fetched and decoded to bitmaps up front, drawn with a crossfade, so scrubbing never decodes mid-scroll */
+  const mobile = matchMedia('(max-width: 860px)').matches;
+  const seq = (dir, n, cv, step, opts = {}) => {
+    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, ids = []; for (let i = 0; i < n; i += step) ids.push(i + 1);
+    const bm = new Array(ids.length); let started = false, ready = false, last = -1, done = 0;
+    const load = async () => {
+      const q = ids.map((_, k) => k);
+      const w = async () => { while (q.length) { const k = q.shift(); try { const r = await fetch(`assets/${dir}/${dir}${String(ids[k]).padStart(3, '0')}.webp`); bm[k] = await createImageBitmap(await r.blob(), opts.resize || {}); } catch (e) {} done++; if (k === 0) last = -1; } };
+      await Promise.all([w(), w(), w(), w(), w(), w()]); ready = true; last = -1; if (opts.onReady) opts.onReady();
+    };
+    return {
+      start() { if (!started) { started = true; load(); } },
+      progress: () => done / ids.length, isReady: () => ready,
+      draw(t) {
+        if (!bm[0] || Math.abs(t - last) < 1e-4) return; last = t;
+        const m = ids.length, f = ready ? clamp(t) * (m - 1) : 0, i = Math.floor(f), a = f - i;
+        ctx.globalAlpha = 1; ctx.drawImage(bm[i] || bm[0], 0, 0, W, H);
+        const B = ready && bm[i + 1]; if (B && a > .03) { ctx.globalAlpha = a; ctx.drawImage(B, 0, 0, W, H); ctx.globalAlpha = 1; }
+      }
     };
   };
-  const drawHero = seq('h', 130, $('#hc')), drawEx = seq('x', 73, $('#xc'));
+  const hc = $('#hc'), xc = $('#xc');
+  if (mobile) { xc.width = 516; xc.height = 301; }
+  const heroSeq = seq('h', 130, hc, mobile ? 2 : 1, { onReady: () => { $('#hint').textContent = 'Scroll to play'; } });
+  const exSeq = seq('x', 73, xc, mobile ? 2 : 1, mobile ? { resize: { resizeWidth: 516, resizeHeight: 301 } } : {});
+  heroSeq.start(); exSeq.start();
+
+  /* moving-truck preloader: everything is loaded before the page opens */
+  const IMGS = ['road', 'wheels', 'cab', 'warehouse', 'scan', 'scan2', 'worker', 'driver', 'aerial', 'sunset']; let imgDone = 0;
+  IMGS.forEach(id => { const m = new Image(); m.onload = m.onerror = () => imgDone++; m.src = `assets/${id}.jpg`; });
+  const pre = $('#pre'), preBar = $('#preBar'), preTruck = $('#preTruck'), preTxt = $('#preTxt');
+  root.classList.add('loading');
+  const t0 = performance.now(); let shown = 0;
+  const preTick = now => {
+    const p = heroSeq.progress() * .45 + exSeq.progress() * .45 + imgDone / IMGS.length * .1;
+    shown += (p - shown) * .15;
+    preBar.style.width = shown * 100 + '%'; preTruck.style.left = `calc(${shown * 100}% - ${shown * 112}px)`; preTxt.textContent = `Loading PanaAfrica ${Math.round(shown * 100)}%`;
+    const ok = heroSeq.isReady() && exSeq.isReady() && imgDone >= IMGS.length && shown > .985;
+    if (ok || now - t0 > 25000) { pre.classList.add('done'); root.classList.remove('loading'); setTimeout(() => pre.remove(), 800); return; }
+    requestAnimationFrame(preTick);
+  };
+  requestAnimationFrame(preTick);
 
   /* hero captions follow the footage (seconds into the 13s clip) */
   const STAGES = [
@@ -446,43 +548,86 @@ footer{padding-block:44px 56px}
     ['aerial', 'Family-run in Bulawayo', 'Run from Kelvin East by the Mabachi family.'],
     ['sunset', 'Long-distance trips', 'Reliable runs to every town and city.']
   ];
-  const spRot = $('#spRot'), spec = $('#spiral'), tiles = [];
+  const spRot = $('#spRot'), spec = $('#spiral'), big = $('#spBig'), bimg = $('#spImg'), tiles = [];
   SV.forEach((s, i) => {
-    const r = .41 * Math.sqrt((i + .5) / SV.length), a = i * 2.39996, t = document.createElement('div'); t.className = 'tile';
+    const r = .33 + .08 * i / (SV.length - 1), a = i * .7, t = document.createElement('div'); t.className = 'tile';
     t.style.left = (50 + r * 100 * Math.cos(a)) + '%'; t.style.top = (50 + r * 100 * Math.sin(a)) + '%';
-    t.innerHTML = `<img data-slot="${s[0]}" src="assets/${s[0]}.jpg" alt="${s[1]}" loading="lazy">`; spRot.appendChild(t); tiles.push(t);
+    t.innerHTML = `<img data-slot="${s[0]}" src="assets/${s[0]}.jpg" alt="${s[1]}">`; spRot.appendChild(t); tiles.push(t);
   });
   let spA = -1;
-  const setSp = i => { if (i === spA) return; spA = i; tiles.forEach((t, k) => t.classList.toggle('on', k === i)); $('#spN').textContent = `0${i + 1} / 0${SV.length}`; $('#spK').textContent = SV[i][1]; $('#spD').textContent = SV[i][2]; };
+  const setSp = i => {
+    if (i === spA) return; const first = spA < 0; spA = i; tiles.forEach((t, k) => t.classList.toggle('on', k === i));
+    $('#spN').textContent = `0${i + 1} / 0${SV.length}`; $('#spK').textContent = SV[i][1]; $('#spD').textContent = SV[i][2];
+    const show = () => { bimg.src = tiles[i].querySelector('img').src; bimg.alt = SV[i][1]; big.classList.remove('swap'); };
+    if (first) show(); else { big.classList.add('swap'); setTimeout(show, 280); }
+  };
   setSp(0);
   const cines = $$('[data-cine]');
 
-  /* frame loop */
-  let dirty = true, hT = 0, hC = 0, xT = 0, xC = 0;
+  /* frame loop: only the sections on screen are updated; smoothing is time-based so it feels the same at any frame rate */
+  const near = el => { const r = el.getBoundingClientRect(); return r.bottom > -100 && r.top < innerHeight + 100; };
+  let dirty = true, hT = 0, hC = 0, xT = 0, xC = 0, vh = true, vx = false, prev = performance.now();
   addEventListener('scroll', () => dirty = true, { passive: true }); addEventListener('resize', () => dirty = true);
   const update = () => {
-    const hp = reduce ? 0 : prog(hero); hT = hp;
-    let si = 0; STAGES.forEach((s, i) => { if (hp * 13.03 >= s.t) si = i; }); setStage(si);
-    hint.style.opacity = hp < .02 ? 1 : 0;
-    const ep = reduce ? 1 : prog(ex); xT = ep;
-    let xi = 0; PARTS.forEach((p, i) => { if (ep >= p[2]) xi = i; }); if (xi !== exStage) { exStage = xi; pi.forEach((n, i) => n.classList.toggle('on', i === xi)); }
-    const sp = reduce ? .5 : prog(spec);
-    spRot.style.transform = `rotate(${sp * 240}deg) scale(${.82 + .18 * clamp(sp * 3)})`;
-    tiles.forEach(t => t.style.transform = `rotate(${-sp * 240}deg)`);
-    setSp(Math.min(SV.length - 1, Math.floor(sp * SV.length)));
-    cines.forEach(c => c.style.setProperty('--p', reduce ? 1 : clamp(prog(c) * 1.7)));
+    vh = near(hero); vx = near(ex);
+    if (vh) {
+      const hp = reduce ? 0 : prog(hero); hT = hp;
+      let si = 0; STAGES.forEach((s, i) => { if (hp * 13.03 >= s.t) si = i; }); setStage(si);
+      hint.style.opacity = hp < .02 ? 1 : 0;
+    }
+    if (vx) {
+      const ep = reduce ? 1 : prog(ex); xT = ep;
+      let xi = 0; PARTS.forEach((p, i) => { if (ep >= p[2]) xi = i; }); if (xi !== exStage) { exStage = xi; pi.forEach((n, i) => n.classList.toggle('on', i === xi)); }
+    }
+    if (near(spec)) {
+      const sp = reduce ? .5 : prog(spec);
+      spRot.style.transform = `rotate(${sp * 200}deg)`;
+      tiles.forEach(t => t.style.transform = `rotate(${-sp * 200}deg)`);
+      setSp(Math.min(SV.length - 1, Math.floor(sp * SV.length)));
+    }
+    cines.forEach(c => { if (near(c)) c.style.setProperty('--p', reduce ? 1 : clamp(prog(c) * 1.7).toFixed(3)); });
   };
-  const loop = () => {
+  const loop = now => {
+    const dt = Math.min(64, now - prev); prev = now;
     if (dirty) { update(); dirty = false; }
-    hC += (hT - hC) * .22; xC += (xT - xC) * .22; drawHero(hC); drawEx(xC);
+    const k = 1 - Math.exp(-dt / 80);
+    if (vh) { hC += (hT - hC) * k; if (Math.abs(hT - hC) < 2e-4) hC = hT; heroSeq.draw(hC); }
+    if (vx) { xC += (xT - xC) * k; if (Math.abs(xT - xC) < 2e-4) xC = xT; exSeq.draw(xC); }
     requestAnimationFrame(loop);
   };
-  loop();
+  requestAnimationFrame(loop);
 
+  /* loops play only when visible; reveal on scroll; count-up */
   const vio = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: .1 });
   $$('video.loop').forEach(v => vio.observe(v));
   const rio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); const n = $('[data-count]', e.target); if (n && !reduce) { const to = +n.dataset.count, t0 = performance.now(); const f = t => { const k = clamp((t - t0) / 1100); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; f(t0); } rio.unobserve(e.target); }), { threshold: .2 });
   $$('.rv').forEach(el => rio.observe(el));
+
+  /* ---------- Detail modal for cards ---------- */
+  const tel = (n, d) => `<a href="tel:+${n}">${d}</a>`;
+  const INFO = {
+    leaders: ['Four family leaders', 'worker', 'loop-team', '<p>PanaAfrica is a family company that produces and provides for your needs.</p><ul><li>CEO: Albert Mabachi</li><li>Secretary: Ndawanikwa Mabachi</li><li>Managers: Albert Panashe Mabachi and Kudakwashe Mabachi</li></ul>'],
+    base: ['Our base in Bulawayo', 'aerial', 'loop-aerial', '<p>19715 Kelvin East, Bulawayo.</p><p>We work from Bulawayo and carry goods to any part of Zimbabwe.</p><p><a href="https://www.google.com/maps/search/?api=1&query=19715+Kelvin+East+Bulawayo" target="_blank" rel="noopener">Open in maps</a></p>'],
+    lines: ['Direct phone lines', 'wheels', 'loop-warehouse', `<p>Call or WhatsApp the people who run the company.</p><ul><li>CEO, Albert Mabachi: 077 315 734</li><li>Secretary, Ndawanikwa Mabachi: ${tel('263783459077', '078 345 9077')}</li><li>Manager, Albert Panashe Mabachi: ${tel('263781357998', '078 135 7998')}</li></ul>`],
+    zim: ['All of Zimbabwe', 'sunset', 'loop-sunset', '<p>We transport goods to any part of Zimbabwe, carrying bricks, cement, shifting windows and other building materials. You can also hire us for transport.</p>'],
+    bricks: ['Bricks', 'wheels', 'loop-warehouse', '<p>Heavy loads stacked and secured for the road. Tell us where to pick up and where to deliver.</p>'],
+    cement: ['Cement', 'warehouse', 'loop-warehouse', '<p>Cement carried to your site with care. Send us the amount and the address.</p>'],
+    windows: ['Windows', 'scan2', 'loop-team', '<p>We shift windows and other fragile items. Tell us the sizes and how many.</p>'],
+    materials: ['Building materials', 'road', 'loop-aerial', '<p>Bricks, cement, windows and other building materials, moved to any part of Zimbabwe.</p>'],
+    hire: ['Truck hire', 'cab', 'loop-sunset', '<p>You can hire PanaAfrica for your own transport needs. Message us with the job and the date.</p>']
+  };
+  const modal = $('#modal'), mVid = $('#mVid'); let lastFocus = null;
+  const slotSrc = id => ($(`[data-slot="${id}"]`) || {}).src || `assets/${id}.jpg`;
+  const openInfo = k => {
+    const d = INFO[k]; if (!d) return; lastFocus = document.activeElement;
+    $('#mTitle').textContent = d[0]; $('#mImg').src = slotSrc(d[1]); $('#mImg').alt = d[0]; $('#mText').innerHTML = d[3];
+    mVid.poster = slotSrc(d[1]); mVid.src = `assets/${d[2]}.mp4`; modal.hidden = false; root.style.overflow = 'hidden'; mVid.play().catch(() => {}); $('#mX').focus();
+  };
+  const closeInfo = () => { modal.hidden = true; mVid.pause(); mVid.removeAttribute('src'); mVid.load(); root.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
+  $$('.mcard[data-info]').forEach(c => { const m = document.createElement('span'); m.className = 'more'; m.textContent = 'Details +'; c.appendChild(m); });
+  document.addEventListener('click', e => { const c = e.target.closest('[data-info]'); if (c) openInfo(c.dataset.info); else if (e.target === modal) closeInfo(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeInfo(); if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-info]')) { e.preventDefault(); openInfo(e.target.dataset.info); } });
+  $('#mX').addEventListener('click', closeInfo);
 
   /* ---------- Admin: replace pictures ---------- */
   const SLOTS = [['road','Road truck'],['wheels','Wheels'],['cab','Cab'],['warehouse','Warehouse'],['scan','Scanning parcels'],['scan2','Scanning close-up'],['worker','Team member'],['driver','Driver delivering'],['aerial','Aerial depot'],['sunset','Sunset highway']];
