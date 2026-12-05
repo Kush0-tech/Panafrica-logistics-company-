@@ -116,6 +116,8 @@ html.loading{overflow:hidden}
 .head{max-width:700px;margin-bottom:44px}
 .head p{margin-top:16px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.mgrid .mcard{min-height:270px}
+.mgrid .mcard.metric-only{min-height:220px}
 .mcard{position:relative;min-height:380px;border-radius:var(--r);overflow:hidden;border:1px solid var(--edge);display:flex;align-items:flex-end;isolation:isolate;color:var(--cream)}
 .mcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s}
 .mcard:hover img{transform:scale(1.06)}
@@ -231,6 +233,7 @@ footer{padding-block:44px 56px}
   .glass{background:var(--gb);backdrop-filter:none;-webkit-backdrop-filter:none}
   .cine-bg{clip-path:none;opacity:var(--p,0)}
   .hero{height:900vh}.explode{height:330vh}.spiral{height:560vh}.cine{height:210vh}
+  .mgrid .mcard{min-height:220px}.mgrid .mcard.metric-only{min-height:190px}
   .cl{grid-template-columns:1fr}
   .explode .pin>div:last-child p{display:none}
   .explode h2{font-size:1.5rem}
