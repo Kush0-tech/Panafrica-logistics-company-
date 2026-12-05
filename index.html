@@ -91,7 +91,7 @@ html.loading{overflow:hidden}
 .tgl{width:38px;height:38px;border-radius:50%;border:1px solid var(--edge);background:var(--glass-a);color:var(--fg);cursor:pointer;font-size:1rem;padding:0}
 
 /* Hero */
-.hero{height:600vh}
+.hero{height:1000vh}
 .hero .pin{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(20px,4vw,56px);align-items:center;padding:84px max(16px,env(safe-area-inset-left,0px)) 28px}
 .ring{position:absolute;width:min(78vh,760px);aspect-ratio:1;border-radius:50%;border:1px solid var(--edge);left:50%;top:50%;transform:translate(-50%,-48%);pointer-events:none}
 .ring::after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid var(--edge)}
@@ -219,7 +219,7 @@ footer{padding-block:44px 56px}
   .nav-links{display:none}
   .glass{background:var(--gb);backdrop-filter:none;-webkit-backdrop-filter:none}
   .cine-bg{clip-path:none;opacity:var(--p,0)}
-  .hero{height:440vh}.explode{height:330vh}.spiral{height:300vh}.cine{height:210vh}
+  .hero{height:900vh}.explode{height:330vh}.spiral{height:300vh}.cine{height:210vh}
   .cl{grid-template-columns:1fr}
   .explode .pin>div:last-child p{display:none}
   .explode h2{font-size:1.5rem}
@@ -487,7 +487,7 @@ footer{padding-block:44px 56px}
   };
   const hc = $('#hc'), xc = $('#xc');
   if (mobile) { xc.width = 516; xc.height = 301; }
-  const heroSeq = seq('h', 130, hc, mobile ? 2 : 1, { onReady: () => { $('#hint').textContent = 'Scroll to play'; } });
+  const heroSeq = seq(mobile ? 'hm' : 'hd', 195, hc, 1, { onReady: () => { $('#hint').textContent = 'Scroll to play'; } });
   const exSeq = seq('x', 73, xc, mobile ? 2 : 1, mobile ? { resize: { resizeWidth: 516, resizeHeight: 301 } } : {});
   heroSeq.start(); exSeq.start();
 
@@ -590,7 +590,7 @@ footer{padding-block:44px 56px}
   const loop = now => {
     const dt = Math.min(64, now - prev); prev = now;
     if (dirty) { update(); dirty = false; }
-    const k = 1 - Math.exp(-dt / 80);
+    const k = 1 - Math.exp(-dt / 150);
     if (vh) { hC += (hT - hC) * k; if (Math.abs(hT - hC) < 2e-4) hC = hT; heroSeq.draw(hC); }
     if (vx) { xC += (xT - xC) * k; if (Math.abs(xT - xC) < 2e-4) xC = xT; exSeq.draw(xC); }
     requestAnimationFrame(loop);
