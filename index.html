@@ -121,6 +121,12 @@ html.loading{overflow:hidden}
 .mcard:hover img{transform:scale(1.06)}
 .mcard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,31,24,.05) 25%,rgba(16,31,24,.94))}
 .mcard div{padding:22px}
+.mcard>div{margin:14px;padding:18px 20px;border:1px solid rgba(235,225,203,.34);border-radius:18px;background:rgba(16,31,24,.42);backdrop-filter:blur(18px) saturate(155%);-webkit-backdrop-filter:blur(18px) saturate(155%)}
+.mcard.metric-only{min-height:290px;display:flex;align-items:center;color:var(--fg);background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.22));backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 24px 60px -30px rgba(0,0,0,.3)}
+.mcard.metric-only::before{display:none}
+.mcard.metric-only>div{margin:0;width:100%;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.mcard.metric-only .l,.mcard.metric-only p{color:var(--fg)}
+.mcard.metric-only .n{font-size:clamp(3.4rem,6vw,4.6rem)}
 .mcard .n{font:800 clamp(2.6rem,5vw,3.8rem)/1 Sora,sans-serif;color:var(--red)}
 .mcard .l{margin-top:8px;font-weight:700}
 .mcard p{font-size:.88rem;margin-top:4px;color:rgba(235,225,203,.85)}
@@ -137,7 +143,7 @@ html.loading{overflow:hidden}
 .part-i.on{opacity:1;border-color:var(--edge);background:var(--glass-a)}
 
 /* Spiral */
-.spiral{height:380vh}
+.spiral{height:680vh}
 .spiral .pin{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center;padding:84px max(16px,env(safe-area-inset-left,0px)) 24px;max-width:1280px;margin:0 auto}
 .sp-text{display:grid;gap:14px}
 .sp-card{padding:24px;min-height:150px;display:grid;gap:8px}
@@ -219,7 +225,7 @@ footer{padding-block:44px 56px}
   .nav-links{display:none}
   .glass{background:var(--gb);backdrop-filter:none;-webkit-backdrop-filter:none}
   .cine-bg{clip-path:none;opacity:var(--p,0)}
-  .hero{height:900vh}.explode{height:330vh}.spiral{height:300vh}.cine{height:210vh}
+  .hero{height:900vh}.explode{height:330vh}.spiral{height:560vh}.cine{height:210vh}
   .cl{grid-template-columns:1fr}
   .explode .pin>div:last-child p{display:none}
   .explode h2{font-size:1.5rem}
@@ -298,11 +304,11 @@ footer{padding-block:44px 56px}
 
   <!-- METRICS -->
   <section class="wrap sec" id="metrics">
-    <div class="head rv"><h2>A family company that provides for your needs.</h2><p>We produce and provide, and we carry your goods to any part of Zimbabwe.</p></div>
+    <div class="head rv"><h2>A family-owned logistics company, built around your needs.</h2><p>We provide transport for building materials and general freight to destinations across Zimbabwe.</p></div>
     <div class="mgrid">
-      <article class="mcard rv" data-info="leaders" role="button" tabindex="0"><img data-slot="worker" src="assets/worker.jpg" alt="PanaAfrica team member with a tablet"><div><div class="n" data-count="4">4</div><div class="l">Family leaders</div><p>CEO, secretary and two managers run the company.</p></div></article>
+      <article class="mcard metric-only rv" data-info="leaders" role="button" tabindex="0"><div><div class="n" data-count="4">4</div><div class="l">Family members</div><p>Four family members lead and manage the business.</p></div></article>
       <article class="mcard rv" data-info="base" role="button" tabindex="0"><img data-slot="aerial" src="assets/aerial.jpg" alt="Aerial view of a depot"><div><div class="n" data-count="1">1</div><div class="l">Base in Bulawayo</div><p>19715 Kelvin East, Bulawayo.</p></div></article>
-      <article class="mcard rv" data-info="lines" role="button" tabindex="0"><img data-slot="wheels" src="assets/wheels.jpg" alt="Heavy truck wheels"><div><div class="n" data-count="3">3</div><div class="l">Direct phone lines</div><p>Call or WhatsApp the people who run it.</p></div></article>
+      <article class="mcard rv" data-info="lines" role="button" tabindex="0"><img data-slot="wheels" src="assets/wheels.jpg" alt="Heavy truck wheels"><div><div class="n" data-count="3">3</div><div class="l">Direct phone lines</div><p>Contact our team directly using any of the numbers below.</p></div></article>
       <article class="mcard rv" data-info="zim" role="button" tabindex="0"><img data-slot="sunset" src="assets/sunset.jpg" alt="PanaAfrica truck on the highway at sunset"><div><div class="n">All</div><div class="l">Of Zimbabwe</div><p>We deliver to any part of the country.</p></div></article>
     </div>
   </section>
@@ -313,7 +319,7 @@ footer{padding-block:44px 56px}
       <div class="glass xwrap"><canvas id="xc" width="688" height="402" role="img" aria-label="A closed truck becomes a see-through view of the cargo inside"></canvas></div>
       <div>
         <h2>See inside every load.</h2>
-        <p style="margin-top:12px">Scroll to open the truck and follow your goods from sealed doors to a safe delivery.</p>
+        <p style="margin-top:12px">Follow each stage of the loading process, then see how your goods are prepared for delivery to your site.</p>
         <div class="parts" id="parts"></div>
       </div>
     </div>
@@ -346,7 +352,7 @@ footer{padding-block:44px 56px}
   <section class="wrap sec" id="carry">
     <div class="cl rv">
       <div class="head"><h2>Building loads, handled properly.</h2><p>Hire us for your own transport needs, or send us your load.</p></div>
-      <figure class="clip"><video class="loop" src="assets/loop-warehouse.mp4" poster="assets/warehouse.jpg" muted loop playsinline preload="none" aria-label="Loading a truck at the depot"></video></figure>
+      <figure class="clip"><video class="loop" src="assets/loop-warehouse.mp4" poster="assets/warehouse.jpg" muted loop playsinline autoplay preload="none" aria-label="Loading a truck at the depot"></video></figure>
     </div>
     <div class="mgrid">
       <article class="mcard sm rv" data-info="bricks" role="button" tabindex="0"><img data-slot="wheels" src="assets/wheels.jpg" alt="Heavy truck wheels"><div><div class="l">Bricks</div><p>Heavy loads stacked and secured for the road.</p></div></article>
@@ -370,7 +376,7 @@ footer{padding-block:44px 56px}
 
   <!-- FAMILY -->
   <section class="wrap sec" id="family">
-    <div class="cl rv"><div class="head"><h2>The Mabachi family runs PanaAfrica.</h2><p>Talk to the people who run the company.</p></div><figure class="clip"><video class="loop" src="assets/loop-team.mp4" poster="assets/driver.jpg" muted loop playsinline preload="none" aria-label="PanaAfrica team delivering a parcel"></video></figure></div>
+    <div class="cl rv"><div class="head"><h2>The Mabachi family leads PanaAfrica.</h2><p>Meet the leadership team and contact the appropriate department directly.</p></div><figure class="clip"><video class="loop" src="assets/loop-team.mp4" poster="assets/driver.jpg" muted loop playsinline autoplay preload="none" aria-label="PanaAfrica team delivering a parcel"></video></figure></div>
     <div class="fgrid">
       <article class="glass fcard rv"><span class="mono">AM</span><h3>Albert Mabachi</h3><span class="role">CEO</span><span class="ph">077 315 734</span></article>
       <article class="glass fcard rv"><span class="mono">NM</span><h3>Ndawanikwa Mabachi</h3><span class="role">Secretary</span><a class="ph" href="tel:+263783459077">078 345 9077</a></article>
@@ -391,7 +397,7 @@ footer{padding-block:44px 56px}
           <a href="https://www.google.com/maps/search/?api=1&query=19715+Kelvin+East+Bulawayo" target="_blank" rel="noopener">19715 Kelvin East, Bulawayo</a>
         </div>
         <div class="socials" id="socials"><a href="#" data-social="instagram">Instagram</a><a href="#" data-social="facebook">Facebook</a></div>
-        <figure class="clip" style="margin-top:26px"><video class="loop" src="assets/loop-sunset.mp4" poster="assets/sunset.jpg" muted loop playsinline preload="none" aria-label="PanaAfrica truck on the highway"></video></figure>
+        <figure class="clip" style="margin-top:26px"><video class="loop" src="assets/loop-sunset.mp4" poster="assets/sunset.jpg" muted loop playsinline autoplay preload="none" aria-label="PanaAfrica truck on the highway"></video></figure>
       </div>
       <form class="glass quote rv" id="quoteForm" aria-label="Request a quote">
         <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
@@ -408,7 +414,7 @@ footer{padding-block:44px 56px}
 
 <footer class="band">
   <div class="wrap">
-    <div class="foot"><span class="brand">PanaAfrica Logistics</span><p>&copy; 2026 PanaAfrica Logistics. 19715 Kelvin East, Bulawayo. <a href="#admin">Admin</a></p></div>
+    <div class="foot"><span class="brand">PanaAfrica Logistics</span><p>&copy; 2026 PanaAfrica Logistics. 19715 Kelvin East, Bulawayo. </p></div>
     <p class="kw">Transport Bulawayo · Truck hire Bulawayo · Bricks and cement delivery Zimbabwe · Building materials transport · Window transport · Family-owned logistics company · PanaAfrica</p>
   </div>
 </footer>
@@ -424,7 +430,7 @@ footer{padding-block:44px 56px}
 <!-- ADMIN -->
 <div class="adm" id="adm" hidden>
   <div class="adm-in">
-    <div class="adm-top"><h2>Admin</h2><a class="btn ghost" href="#top" id="admClose">Close</a></div>
+    <div class="adm-top"><h2>Admin</h2><a class="btn ghost" href="/" id="admClose">Close</a></div>
     <div id="gate" class="glass gate"><label for="tok">Admin passcode</label><input id="tok" type="password" autocomplete="current-password"><button class="btn" id="unlock" type="button">Unlock</button><div class="msg" id="gmsg"></div></div>
     <div id="panel" hidden>
       <span class="mode" id="mode"></span>
@@ -531,7 +537,8 @@ footer{padding-block:44px 56px}
     ['Checked', 'Every item is counted before the doors close.', .2],
     ['Space planned', 'Loads are laid out so nothing shifts on the road.', .4],
     ['Packed with care', 'Bricks, cement, windows and building materials strapped and protected.', .62],
-    ['Delivered as loaded', 'Unloaded at your site exactly as it was loaded.', .82]
+    ['Delivered as loaded', 'Your goods arrive at the destination, ready for handover.', .82],
+    ['What happens next', 'The load is handed over at your site. Contact our team to arrange your delivery and confirm the details.', .96]
   ];
   $('#parts').innerHTML = PARTS.map((p, i) => `<div class="part-i"><b>0${i + 1}</b><div><strong>${p[0]}</strong><br><span>${p[1]}</span></div></div>`).join('');
   const pi = $$('.part-i'), ex = $('#explode'); let exStage = -1;
@@ -581,8 +588,8 @@ footer{padding-block:44px 56px}
     }
     if (near(spec)) {
       const sp = reduce ? .5 : prog(spec);
-      spRot.style.transform = `rotate(${sp * 200}deg)`;
-      tiles.forEach(t => t.style.transform = `rotate(${-sp * 200}deg)`);
+      spRot.style.transform = `rotate(${sp * 120}deg)`;
+      tiles.forEach(t => t.style.transform = `rotate(${-sp * 120}deg)`);
       setSp(Math.min(SV.length - 1, Math.floor(sp * SV.length)));
     }
     cines.forEach(c => { if (near(c)) c.style.setProperty('--p', reduce ? 1 : clamp(prog(c) * 1.7).toFixed(3)); });
@@ -591,7 +598,7 @@ footer{padding-block:44px 56px}
     const dt = Math.min(64, now - prev); prev = now;
     if (dirty) { update(); dirty = false; }
     const k = 1 - Math.exp(-dt / 150);
-    if (vh) { hC += (hT - hC) * k; if (Math.abs(hT - hC) < 2e-4) hC = hT; heroSeq.draw(hC); }
+    if (vh) { hC = hT; heroSeq.draw(hT); }
     if (vx) { xC += (xT - xC) * k; if (Math.abs(xT - xC) < 2e-4) xC = xT; exSeq.draw(xC); }
     requestAnimationFrame(loop);
   };
@@ -606,9 +613,9 @@ footer{padding-block:44px 56px}
   /* ---------- Detail modal for cards ---------- */
   const tel = (n, d) => `<a href="tel:+${n}">${d}</a>`;
   const INFO = {
-    leaders: ['Four family leaders', 'worker', 'loop-team', '<p>PanaAfrica is a family company that produces and provides for your needs.</p><ul><li>CEO: Albert Mabachi</li><li>Secretary: Ndawanikwa Mabachi</li><li>Managers: Albert Panashe Mabachi and Kudakwashe Mabachi</li></ul>'],
+    leaders: ['Four family members', '', '', '<p>Four members of the Mabachi family lead and manage PanaAfrica Logistics.</p><ul><li>CEO: Albert Mabachi</li><li>Secretary: Ndawanikwa Mabachi</li><li>Managers: Albert Panashe Mabachi and Kudakwashe Mabachi</li></ul>'],
     base: ['Our base in Bulawayo', 'aerial', 'loop-aerial', '<p>19715 Kelvin East, Bulawayo.</p><p>We work from Bulawayo and carry goods to any part of Zimbabwe.</p><p><a href="https://www.google.com/maps/search/?api=1&query=19715+Kelvin+East+Bulawayo" target="_blank" rel="noopener">Open in maps</a></p>'],
-    lines: ['Direct phone lines', 'wheels', 'loop-warehouse', `<p>Call or WhatsApp the people who run the company.</p><ul><li>CEO, Albert Mabachi: 077 315 734</li><li>Secretary, Ndawanikwa Mabachi: ${tel('263783459077', '078 345 9077')}</li><li>Manager, Albert Panashe Mabachi: ${tel('263781357998', '078 135 7998')}</li></ul>`],
+    lines: ['Direct phone lines', 'wheels', 'loop-warehouse', `<p>Contact our team directly using any of the numbers below.</p><ul><li>CEO, Albert Mabachi: 077 315 734</li><li>Secretary, Ndawanikwa Mabachi: ${tel('263783459077', '078 345 9077')}</li><li>Manager, Albert Panashe Mabachi: ${tel('263781357998', '078 135 7998')}</li></ul>`],
     zim: ['All of Zimbabwe', 'sunset', 'loop-sunset', '<p>We transport goods to any part of Zimbabwe, carrying bricks, cement, shifting windows and other building materials. You can also hire us for transport.</p>'],
     bricks: ['Bricks', 'wheels', 'loop-warehouse', '<p>Heavy loads stacked and secured for the road. Tell us where to pick up and where to deliver.</p>'],
     cement: ['Cement', 'warehouse', 'loop-warehouse', '<p>Cement carried to your site with care. Send us the amount and the address.</p>'],
@@ -620,8 +627,8 @@ footer{padding-block:44px 56px}
   const slotSrc = id => ($(`[data-slot="${id}"]`) || {}).src || `assets/${id}.jpg`;
   const openInfo = k => {
     const d = INFO[k]; if (!d) return; lastFocus = document.activeElement;
-    $('#mTitle').textContent = d[0]; $('#mImg').src = slotSrc(d[1]); $('#mImg').alt = d[0]; $('#mText').innerHTML = d[3];
-    mVid.poster = slotSrc(d[1]); mVid.src = `assets/${d[2]}.mp4`; modal.hidden = false; root.style.overflow = 'hidden'; mVid.play().catch(() => {}); $('#mX').focus();
+    $('#mTitle').textContent = d[0]; $('#mImg').hidden = !d[1]; mVid.hidden = !d[2]; $('.m-media').hidden = !d[1] && !d[2]; if (d[1]) { $('#mImg').src = slotSrc(d[1]); $('#mImg').alt = d[0]; }
+    $('#mText').innerHTML = d[3]; if (d[2]) { mVid.poster = slotSrc(d[1]); mVid.src = `assets/${d[2]}.mp4`; } modal.hidden = false; root.style.overflow = 'hidden'; if (d[2]) mVid.play().catch(() => {}); $('#mX').focus();
   };
   const closeInfo = () => { modal.hidden = true; mVid.pause(); mVid.removeAttribute('src'); mVid.load(); root.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
   $$('.mcard[data-info]').forEach(c => { const m = document.createElement('span'); m.className = 'more'; m.textContent = 'Details +'; c.appendChild(m); });
@@ -667,8 +674,8 @@ footer{padding-block:44px 56px}
     token = v; $('#gate').hidden = true; $('#panel').hidden = false; buildSlots();
   });
   $('#tok').addEventListener('keydown', e => { if (e.key === 'Enter') $('#unlock').click(); });
-  const route = () => { const on = location.hash === '#admin'; $('#adm').hidden = !on; document.documentElement.style.overflow = on ? 'hidden' : ''; };
-  addEventListener('hashchange', route); route();
+  const route = () => { const on = /^\\/admin\\/?$/.test(location.pathname); $('#adm').hidden = !on; document.documentElement.style.overflow = on ? 'hidden' : ''; };
+  addEventListener('hashchange', route); addEventListener('popstate', route); route();
 })();
 </script>
 </body>
