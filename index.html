@@ -497,6 +497,8 @@ footer{padding-block:44px 56px}
   const exSeq = seq('x', 73, xc, mobile ? 2 : 1, mobile ? { resize: { resizeWidth: 516, resizeHeight: 301 } } : {});
   heroSeq.start(); exSeq.start();
 
+  /* Pexels: Amos Getanda, free-use African wide-load truck photo (photo 36298868). */
+  const ROAD_PHOTO = 'https://images.pexels.com/photos/36298868/pexels-photo-36298868.jpeg?cs=srgb&dl=pexels-amos-getanda-244415932-36298868.jpg&fm=jpg';
   /* moving-truck preloader: everything is loaded before the page opens */
   const IMGS = ['road', 'wheels', 'cab', 'warehouse', 'scan', 'scan2', 'worker', 'driver', 'aerial', 'sunset']; let imgDone = 0;
   IMGS.forEach(id => { const m = new Image(); m.onload = m.onerror = () => imgDone++; m.src = id === 'road' ? ROAD_PHOTO : `assets/${id}.jpg`; });
@@ -543,8 +545,6 @@ footer{padding-block:44px 56px}
   $('#parts').innerHTML = PARTS.map((p, i) => `<div class="part-i"><b>0${i + 1}</b><div><strong>${p[0]}</strong><br><span>${p[1]}</span></div></div>`).join('');
   const pi = $$('.part-i'), ex = $('#explode'); let exStage = -1;
 
-  /* Pexels: Amos Getanda, free-use African wide-load truck photo (photo 36298868). */
-  const ROAD_PHOTO = 'https://images.pexels.com/photos/36298868/pexels-photo-36298868.jpeg?cs=srgb&dl=pexels-amos-getanda-244415932-36298868.jpg&fm=jpg';
   /* spiral services */
   const SV = [
     ['road', 'Anywhere in Zimbabwe', 'Deliveries to any part of the country.'],
