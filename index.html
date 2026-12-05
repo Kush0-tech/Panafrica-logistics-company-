@@ -674,7 +674,7 @@ footer{padding-block:44px 56px}
     token = v; $('#gate').hidden = true; $('#panel').hidden = false; buildSlots();
   });
   $('#tok').addEventListener('keydown', e => { if (e.key === 'Enter') $('#unlock').click(); });
-  const route = () => { const on = /^\\/admin\\/?$/.test(location.pathname); $('#adm').hidden = !on; document.documentElement.style.overflow = on ? 'hidden' : ''; };
+  const route = () => { const on = /^\/admin\/?$/.test(location.pathname); $('#adm').hidden = !on; document.documentElement.style.overflow = on ? 'hidden' : ''; };
   addEventListener('hashchange', route); addEventListener('popstate', route); route();
 })();
 </script>
