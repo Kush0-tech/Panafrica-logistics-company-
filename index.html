@@ -126,7 +126,7 @@ html.loading{overflow:hidden}
 .mgrid .mcard:not(.metric-only) .n{font-size:1.55rem;line-height:1}
 .mgrid .mcard:not(.metric-only) .l{font-size:.76rem;margin-top:3px}
 .mgrid .mcard:not(.metric-only) p{font-size:.64rem;line-height:1.25;margin-top:2px}
-.mcard.metric-only{min-height:290px;display:flex;align-items:center;color:var(--fg);background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.22));backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 24px 60px -30px rgba(0,0,0,.3)}
+.mcard.metric-only{min-height:290px;display:flex;align-items:center;color:var(--fg);background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.22));border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
 .mcard.metric-only::before{display:none}
 .mcard.metric-only>div{margin:0;width:fit-content;max-width:55%;padding:8px 10px;border:1px solid var(--edge);border-radius:12px;background:rgba(255,255,255,.18);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 .mcard.metric-only>div>div{padding:0}
@@ -317,7 +317,7 @@ footer{padding-block:44px 56px}
     <div class="head rv"><h2>A family-owned logistics company, built around your needs.</h2><p>We provide transport for building materials and general freight to destinations across Zimbabwe.</p></div>
     <div class="mgrid">
       <article class="mcard metric-only rv" data-info="leaders" role="button" tabindex="0"><div><div class="n" data-count="4">4</div><div class="l">Family members</div><p>Four family members lead and manage the business.</p></div></article>
-      <article class="mcard rv" data-info="base" role="button" tabindex="0"><img data-slot="aerial" src="assets/aerial.jpg" alt="Aerial view of a depot"><div><div class="n" data-count="1">1</div><div class="l">Base in Bulawayo</div><p>19715 Kelvin East, Bulawayo.</p></div></article>
+      <article class="mcard rv" data-info="base" role="button" tabindex="0"><img src="https://www.property.co.zw/uploadedfiles/ce/57/e8/ce57e8a1-6af0-4e23-9125-c4141ba35417.webp" alt="Bulawayo city centre skyline"><div><div class="n" data-count="1">1</div><div class="l">Base in Bulawayo</div><p>19715 Kelvin East, Bulawayo.</p></div></article>
       <article class="mcard rv" data-info="lines" role="button" tabindex="0"><img data-slot="wheels" src="assets/wheels.jpg" alt="Heavy truck wheels"><div><div class="n" data-count="3">3</div><div class="l">Direct phone lines</div><p>Contact our team directly using any of the numbers below.</p></div></article>
       <article class="mcard rv" data-info="zim" role="button" tabindex="0"><img data-slot="sunset" src="assets/sunset.jpg" alt="PanaAfrica truck on the highway at sunset"><div><div class="n">All</div><div class="l">Of Zimbabwe</div><p>We deliver to any part of the country.</p></div></article>
     </div>
@@ -617,9 +617,16 @@ footer{padding-block:44px 56px}
   };
   requestAnimationFrame(loop);
 
-  /* loops play only when visible; reveal on scroll; count-up */
-  const vio = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: .1 });
-  $$('video.loop').forEach(v => vio.observe(v));
+  /* Every video autoplays muted and inline as it enters the viewport. */
+  $$('video').forEach(v => {
+    v.autoplay = true; v.muted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute('autoplay', ''); v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+  });
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) e.target.play().catch(() => {});
+    else e.target.pause();
+  }), { threshold: .1 });
+  $$('video').forEach(v => vio.observe(v));
   const rio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); const n = $('[data-count]', e.target); if (n && !reduce) { const to = +n.dataset.count, t0 = performance.now(); const f = t => { const k = clamp((t - t0) / 1100); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; f(t0); } rio.unobserve(e.target); }), { threshold: .2 });
   $$('.rv').forEach(el => rio.observe(el));
 
@@ -627,7 +634,7 @@ footer{padding-block:44px 56px}
   const tel = (n, d) => `<a href="tel:+${n}">${d}</a>`;
   const INFO = {
     leaders: ['Four family members', '', '', '<p>Four members of the Mabachi family lead and manage PanaAfrica Logistics.</p><ul><li>CEO: Albert Mabachi</li><li>Secretary: Ndawanikwa Mabachi</li><li>Managers: Albert Panashe Mabachi and Kudakwashe Mabachi</li></ul>'],
-    base: ['Our base in Bulawayo', 'aerial', 'loop-aerial', '<p>19715 Kelvin East, Bulawayo.</p><p>We work from Bulawayo and carry goods to any part of Zimbabwe.</p><p><a href="https://www.google.com/maps/search/?api=1&query=19715+Kelvin+East+Bulawayo" target="_blank" rel="noopener">Open in maps</a></p>'],
+    base: ['Our base in Bulawayo', '', 'loop-aerial', '<p>19715 Kelvin East, Bulawayo.</p><p>We work from Bulawayo and carry goods to any part of Zimbabwe.</p><p><a href="https://www.google.com/maps/search/?api=1&query=19715+Kelvin+East+Bulawayo" target="_blank" rel="noopener">Open in maps</a></p>'],
     lines: ['Direct phone lines', 'wheels', 'loop-warehouse', `<p>Contact our team directly using any of the numbers below.</p><ul><li>CEO, Albert Mabachi: 077 315 734</li><li>Secretary, Ndawanikwa Mabachi: ${tel('263783459077', '078 345 9077')}</li><li>Manager, Albert Panashe Mabachi: ${tel('263781357998', '078 135 7998')}</li></ul>`],
     zim: ['All of Zimbabwe', 'sunset', 'loop-sunset', '<p>We transport goods to any part of Zimbabwe, carrying bricks, cement, shifting windows and other building materials. You can also hire us for transport.</p>'],
     bricks: ['Bricks', 'bricks', 'loop-warehouse', '<p>Heavy loads stacked and secured for the road. Tell us where to pick up and where to deliver.</p>'],
@@ -637,16 +644,7 @@ footer{padding-block:44px 56px}
     hire: ['Truck hire', 'cab', 'loop-sunset', '<p>You can hire PanaAfrica for your own transport needs. Message us with the job and the date.</p>']
   };
   const modal = $('#modal'), mVid = $('#mVid'); let lastFocus = null;
-  /* Every site video is muted, inline and autoplay-enabled; start clips as they enter view. */
-  $('.loop').forEach(v => {
-    v.autoplay = true; v.muted = true; v.loop = true; v.playsInline = true;
-    v.setAttribute('autoplay', ''); v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    const play = () => { if (v.isConnected) v.play().catch(() => {}); };
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) play(); else v.pause(); }), { threshold: .12 });
-      observer.observe(v);
-    } else play();
-  });
+  /* All videos are initialized above; modal playback starts when its detail is opened. */
   mVid.autoplay = true; mVid.muted = true; mVid.loop = true; mVid.playsInline = true;
   mVid.setAttribute('autoplay', ''); mVid.setAttribute('playsinline', '');
   const slotSrc = id => ($(`[data-slot="${id}"]`) || {}).src || `assets/${id}.jpg`;
