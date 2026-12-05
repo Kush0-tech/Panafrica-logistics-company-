@@ -184,8 +184,13 @@ html.loading{overflow:hidden}
 .cl .head{margin:0}
 .clip{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--edge);aspect-ratio:16/10;background:#0b1510}
 .clip video{width:100%;height:100%;object-fit:cover}
-.mcard.sm{min-height:290px}
-.mcard.sm .l{font:800 1.45rem Sora,sans-serif;margin-top:0}
+.mcard.sm{min-height:230px}
+.mcard.sm>div{width:fit-content;max-width:calc(100% - 20px);margin:10px;padding:10px 13px;border-radius:14px;background:rgba(16,31,24,.28);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.mcard.sm>div>div{padding:0}
+.mcard.sm .l{font:800 1.05rem Sora,sans-serif;margin:0}
+.mcard.sm p{font-size:.76rem;line-height:1.35;margin-top:3px}
+.mcard.sm .more{top:9px;right:9px;font-size:.68rem;padding:.22rem .55rem}
+@media (max-width:860px){.mcard.sm{min-height:190px}.mcard.sm>div{max-width:calc(100% - 16px);margin:8px;padding:8px 10px}.mcard.sm .l{font-size:.98rem}.mcard.sm p{font-size:.72rem}}
 /* Quote */
 .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
 .clist{display:grid;gap:12px;margin-top:24px}
@@ -355,10 +360,10 @@ footer{padding-block:44px 56px}
       <figure class="clip"><video class="loop" src="assets/loop-warehouse.mp4" poster="assets/warehouse.jpg" muted loop playsinline autoplay preload="none" aria-label="Loading a truck at the depot"></video></figure>
     </div>
     <div class="mgrid">
-      <article class="mcard sm rv" data-info="bricks" role="button" tabindex="0"><img data-slot="wheels" src="assets/wheels.jpg" alt="Heavy truck wheels"><div><div class="l">Bricks</div><p>Heavy loads stacked and secured for the road.</p></div></article>
-      <article class="mcard sm rv" data-info="cement" role="button" tabindex="0"><img data-slot="warehouse" src="assets/warehouse.jpg" alt="Loading at the depot"><div><div class="l">Cement</div><p>Kept dry, counted and delivered to your site.</p></div></article>
-      <article class="mcard sm rv" data-info="windows" role="button" tabindex="0"><img data-slot="scan2" src="assets/scan2.jpg" alt="Checking a load"><div><div class="l">Windows</div><p>Shifting windows and fragile items handled with care.</p></div></article>
-      <article class="mcard sm rv" data-info="materials" role="button" tabindex="0"><img data-slot="road" src="https://images.pexels.com/photos/36298868/pexels-photo-36298868.jpeg?cs=srgb&dl=pexels-amos-getanda-244415932-36298868.jpg&fm=jpg" alt="African wide-load truck transporting freight on an open highway"><div><div class="l">Building materials</div><p>Everything your build needs, moved in one trip.</p></div></article>
+      <article class="mcard sm rv" data-info="bricks" role="button" tabindex="0"><img data-slot="bricks" src="https://images.pexels.com/photos/9685872/pexels-photo-9685872.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Neatly stacked concrete building blocks"><div><div class="l">Bricks</div><p>Heavy loads stacked and secured for the road.</p></div></article>
+      <article class="mcard sm rv" data-info="cement" role="button" tabindex="0"><img data-slot="cement" src="https://images.pexels.com/photos/40059290/pexels-photo-40059290.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Cement bag at a construction site"><div><div class="l">Cement</div><p>Kept dry, counted and delivered to your site.</p></div></article>
+      <article class="mcard sm rv" data-info="windows" role="button" tabindex="0"><img data-slot="windows" src="https://images.pexels.com/photos/8423334/pexels-photo-8423334.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Large glass windows on a modern building"><div><div class="l">Windows</div><p>Shifting windows and fragile items handled with care.</p></div></article>
+      <article class="mcard sm rv" data-info="materials" role="button" tabindex="0"><img data-slot="materials" src="https://images.pexels.com/photos/31688484/pexels-photo-31688484.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Concrete blocks and building materials at a construction site"><div><div class="l">Building materials</div><p>Everything your build needs, moved in one trip.</p></div></article>
       <article class="mcard sm rv" data-info="hire" role="button" tabindex="0"><img data-slot="cab" src="assets/cab.jpg" alt="PanaAfrica truck cab"><div><div class="l">Truck hire</div><p>Hire a PanaAfrica truck for your own job.</p></div></article>
     </div>
   </section>
@@ -500,8 +505,9 @@ footer{padding-block:44px 56px}
   /* Pexels: Amos Getanda, free-use African wide-load truck photo (photo 36298868). */
   const ROAD_PHOTO = 'https://images.pexels.com/photos/36298868/pexels-photo-36298868.jpeg?cs=srgb&dl=pexels-amos-getanda-244415932-36298868.jpg&fm=jpg';
   /* moving-truck preloader: everything is loaded before the page opens */
-  const IMGS = ['road', 'wheels', 'cab', 'warehouse', 'scan', 'scan2', 'worker', 'driver', 'aerial', 'sunset']; let imgDone = 0;
-  IMGS.forEach(id => { const m = new Image(); m.onload = m.onerror = () => imgDone++; m.src = id === 'road' ? ROAD_PHOTO : `assets/${id}.jpg`; });
+  const PHOTO_SOURCES = { bricks: 'https://images.pexels.com/photos/9685872/pexels-photo-9685872.jpeg?auto=compress&cs=tinysrgb&w=1200', cement: 'https://images.pexels.com/photos/40059290/pexels-photo-40059290.jpeg?auto=compress&cs=tinysrgb&w=1200', windows: 'https://images.pexels.com/photos/8423334/pexels-photo-8423334.jpeg?auto=compress&cs=tinysrgb&w=1200', materials: 'https://images.pexels.com/photos/31688484/pexels-photo-31688484.jpeg?auto=compress&cs=tinysrgb&w=1200' };
+  const IMGS = ['road', 'wheels', 'cab', 'warehouse', 'scan', 'scan2', 'worker', 'driver', 'aerial', 'sunset', 'bricks', 'cement', 'windows', 'materials']; let imgDone = 0;
+  IMGS.forEach(id => { const m = new Image(); m.onload = m.onerror = () => imgDone++; m.src = id === 'road' ? ROAD_PHOTO : (PHOTO_SOURCES[id] || `assets/${id}.jpg`); });
   const pre = $('#pre'), preBar = $('#preBar'), preTruck = $('#preTruck'), preTxt = $('#preTxt');
   root.classList.add('loading');
   const t0 = performance.now(); let shown = 0;
@@ -619,10 +625,10 @@ footer{padding-block:44px 56px}
     base: ['Our base in Bulawayo', 'aerial', 'loop-aerial', '<p>19715 Kelvin East, Bulawayo.</p><p>We work from Bulawayo and carry goods to any part of Zimbabwe.</p><p><a href="https://www.google.com/maps/search/?api=1&query=19715+Kelvin+East+Bulawayo" target="_blank" rel="noopener">Open in maps</a></p>'],
     lines: ['Direct phone lines', 'wheels', 'loop-warehouse', `<p>Contact our team directly using any of the numbers below.</p><ul><li>CEO, Albert Mabachi: 077 315 734</li><li>Secretary, Ndawanikwa Mabachi: ${tel('263783459077', '078 345 9077')}</li><li>Manager, Albert Panashe Mabachi: ${tel('263781357998', '078 135 7998')}</li></ul>`],
     zim: ['All of Zimbabwe', 'sunset', 'loop-sunset', '<p>We transport goods to any part of Zimbabwe, carrying bricks, cement, shifting windows and other building materials. You can also hire us for transport.</p>'],
-    bricks: ['Bricks', 'wheels', 'loop-warehouse', '<p>Heavy loads stacked and secured for the road. Tell us where to pick up and where to deliver.</p>'],
-    cement: ['Cement', 'warehouse', 'loop-warehouse', '<p>Cement carried to your site with care. Send us the amount and the address.</p>'],
-    windows: ['Windows', 'scan2', 'loop-team', '<p>We shift windows and other fragile items. Tell us the sizes and how many.</p>'],
-    materials: ['Building materials', 'road', 'loop-aerial', '<p>Bricks, cement, windows and other building materials, moved to any part of Zimbabwe.</p>'],
+    bricks: ['Bricks', 'bricks', 'loop-warehouse', '<p>Heavy loads stacked and secured for the road. Tell us where to pick up and where to deliver.</p>'],
+    cement: ['Cement', 'cement', 'loop-warehouse', '<p>Cement carried to your site with care. Send us the amount and the address.</p>'],
+    windows: ['Windows', 'windows', 'loop-team', '<p>We shift windows and other fragile items. Tell us the sizes and how many.</p>'],
+    materials: ['Building materials', 'materials', 'loop-aerial', '<p>Bricks, cement, windows and other building materials, moved to any part of Zimbabwe.</p>'],
     hire: ['Truck hire', 'cab', 'loop-sunset', '<p>You can hire PanaAfrica for your own transport needs. Message us with the job and the date.</p>']
   };
   const modal = $('#modal'), mVid = $('#mVid'); let lastFocus = null;
