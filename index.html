@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://YOUR-DOMAIN.example/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EBE1CB">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='14' fill='%23F0422A'/%3E%3C/svg%3E">
+<link rel="icon" href="/assets/logo.webp" type="image/webp">
 </head>
 <body>
 <title>PanAfrica Logistics</title>
@@ -83,6 +83,7 @@ html.loading{overflow:hidden}
 .nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:25;padding-top:12px}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;padding:9px 10px 9px 18px;border-radius:999px;color:var(--fg)}
 .brand{display:flex;align-items:center;gap:10px;font:800 1.05rem Sora,sans-serif;text-decoration:none}
+.brand img{height:50px;width:auto;display:block}
 .nav-links{display:flex;gap:18px}
 .nav-links a{font-size:.9rem;color:var(--dim);text-decoration:none;font-weight:500}
 .nav-links a:hover{color:var(--fg)}
@@ -295,8 +296,7 @@ footer{padding-block:44px 56px}
   <div class="wrap">
     <div class="nav-in glass">
       <a class="brand" href="#top" aria-label="PanAfrica Logistics home">
-        <svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#F0422A"/><path d="M8 19 L15 8 L22 19" fill="none" stroke="#FFF8EC" stroke-width="2.4" stroke-linejoin="round"/></svg>
-        PanAfrica
+        <img src="/assets/logo.webp" width="762" height="900" alt="PanAfrica Logistics logo">
       </a>
       <nav class="nav-links" aria-label="Main"><a href="#metrics">Why us</a><a href="#explode">Inside a load</a><a href="#spiral">Services</a><a href="#family">Our family</a><a href="#quote">Quote</a></nav>
       <div class="nav-r"><button class="tgl" id="theme" type="button" aria-label="Switch light and dark mode">&#9680;</button><a class="btn" data-wa href="#quote" target="_blank" rel="noopener">WhatsApp</a></div>
@@ -325,8 +325,8 @@ footer{padding-block:44px 56px}
     <div class="mgrid">
       <article class="mcard metric-only rv" data-info="leaders" role="button" tabindex="0"><div><div class="n" data-count="4">4</div><div class="l">Family members</div><p>Four family members lead and manage the business.</p></div></article>
       <article class="mcard rv" data-info="base" role="button" tabindex="0"><img src="https://www.property.co.zw/uploadedfiles/ce/57/e8/ce57e8a1-6af0-4e23-9125-c4141ba35417.webp" alt="Bulawayo city centre skyline"><div><div class="n" data-count="1">1</div><div class="l">Base in Bulawayo</div><p>19715 Kelvin East, Bulawayo.</p></div></article>
-      <article class="mcard rv" data-info="lines" role="button" tabindex="0"><img data-slot="wheels" src="assets/wheels.jpg" alt="Heavy truck wheels"><div><div class="n" data-count="3">3</div><div class="l">Direct phone lines</div><p>Contact our team directly using any of the numbers below.</p></div></article>
-      <article class="mcard rv" data-info="zim" role="button" tabindex="0"><img data-slot="sunset" src="assets/sunset.jpg" alt="PanAfrica truck on the highway at sunset"><div><div class="n">All</div><div class="l">Of Zimbabwe</div><p>We deliver to any part of the country.</p></div></article>
+      <article class="mcard rv" data-info="lines" role="button" tabindex="0"><img data-slot="wheels" src="/assets/wheels.jpg" alt="Heavy truck wheels"><div><div class="n" data-count="3">3</div><div class="l">Direct phone lines</div><p>Contact our team directly using any of the numbers below.</p></div></article>
+      <article class="mcard rv" data-info="zim" role="button" tabindex="0"><img data-slot="sunset" src="/assets/sunset.jpg" alt="PanAfrica truck on the highway at sunset"><div><div class="n">All</div><div class="l">Of Zimbabwe</div><p>We deliver to any part of the country.</p></div></article>
     </div>
   </section>
 
@@ -357,9 +357,9 @@ footer{padding-block:44px 56px}
   <!-- CINEMATIC A -->
   <section class="tall cine band" data-cine aria-label="From depot to the road">
     <div class="pin">
-      <div class="cine-bg"><img data-slot="aerial" src="assets/aerial.jpg" alt=""></div>
+      <div class="cine-bg"><img data-slot="aerial" src="/assets/aerial.jpg" alt=""></div>
       <h2 class="l1">From Bulawayo</h2>
-      <figure class="cine-frame" style="margin:0"><video class="loop" src="assets/loop-aerial.mp4" poster="assets/aerial.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Aerial view of trucks leaving a depot"></video></figure>
+      <figure class="cine-frame" style="margin:0"><video class="loop" src="/assets/loop-aerial.mp4" poster="/assets/aerial.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Aerial view of trucks leaving a depot"></video></figure>
       <h2 class="l2"><span>to anywhere.</span></h2>
       <p class="sub glass">Loaded with care and on the road to any part of Zimbabwe.</p>
     </div>
@@ -369,23 +369,23 @@ footer{padding-block:44px 56px}
   <section class="wrap sec" id="carry">
     <div class="cl rv">
       <div class="head"><h2>Building loads, handled properly.</h2><p>Hire us for your own transport needs, or send us your load.</p></div>
-      <figure class="clip"><video class="loop" src="assets/loop-warehouse.mp4" poster="assets/warehouse.jpg" muted loop playsinline autoplay preload="none" aria-label="Loading a truck at the depot"></video></figure>
+      <figure class="clip"><video class="loop" src="/assets/loop-warehouse.mp4" poster="/assets/warehouse.jpg" muted loop playsinline autoplay preload="none" aria-label="Loading a truck at the depot"></video></figure>
     </div>
     <div class="mgrid">
       <article class="mcard sm rv" data-info="bricks" role="button" tabindex="0"><img data-slot="bricks" src="https://images.pexels.com/photos/9685872/pexels-photo-9685872.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Neatly stacked concrete building blocks"><div><div class="l">Bricks</div><p>Heavy loads stacked and secured for the road.</p></div></article>
       <article class="mcard sm rv" data-info="cement" role="button" tabindex="0"><img data-slot="cement" src="https://images.pexels.com/photos/40059290/pexels-photo-40059290.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Cement bag at a construction site"><div><div class="l">Cement</div><p>Kept dry, counted and delivered to your site.</p></div></article>
       <article class="mcard sm rv" data-info="windows" role="button" tabindex="0"><img data-slot="windows" src="https://images.pexels.com/photos/8423334/pexels-photo-8423334.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Large glass windows on a modern building"><div><div class="l">Windows</div><p>Shifting windows and fragile items handled with care.</p></div></article>
       <article class="mcard sm rv" data-info="materials" role="button" tabindex="0"><img data-slot="materials" src="https://images.pexels.com/photos/31688484/pexels-photo-31688484.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Concrete blocks and building materials at a construction site"><div><div class="l">Building materials</div><p>Everything your build needs, moved in one trip.</p></div></article>
-      <article class="mcard sm rv" data-info="hire" role="button" tabindex="0"><img data-slot="cab" src="assets/cab.jpg" alt="PanAfrica truck cab"><div><div class="l">Truck hire</div><p>Hire a PanAfrica truck for your own job.</p></div></article>
+      <article class="mcard sm rv" data-info="hire" role="button" tabindex="0"><img data-slot="cab" src="/assets/cab.jpg" alt="PanAfrica truck cab"><div><div class="l">Truck hire</div><p>Hire a PanAfrica truck for your own job.</p></div></article>
     </div>
   </section>
 
   <!-- CINEMATIC B -->
   <section class="tall cine band" data-cine aria-label="The long road">
     <div class="pin">
-      <div class="cine-bg"><img data-slot="sunset" src="assets/sunset.jpg" alt=""></div>
+      <div class="cine-bg"><img data-slot="sunset" src="/assets/sunset.jpg" alt=""></div>
       <h2 class="l1">The long road,</h2>
-      <figure class="cine-frame" style="margin:0"><video class="loop" src="assets/loop-sunset.mp4" poster="assets/sunset.jpg" muted loop playsinline autoplay preload="metadata" aria-label="PanAfrica truck on the open road at sunset"></video></figure>
+      <figure class="cine-frame" style="margin:0"><video class="loop" src="/assets/loop-sunset.mp4" poster="/assets/sunset.jpg" muted loop playsinline autoplay preload="metadata" aria-label="PanAfrica truck on the open road at sunset"></video></figure>
       <h2 class="l2"><span>handled.</span></h2>
       <p class="sub glass">Long trips to every town and city in Zimbabwe.</p>
     </div>
@@ -393,7 +393,7 @@ footer{padding-block:44px 56px}
 
   <!-- FAMILY -->
   <section class="wrap sec" id="family">
-    <div class="cl rv"><div class="head"><h2>The Mabachi family leads PanAfrica.</h2><p data-k="familyIntro">Meet the leadership team and contact the appropriate department directly.</p></div><figure class="clip"><video class="loop" src="assets/loop-team.mp4" poster="assets/driver.jpg" muted loop playsinline autoplay preload="none" aria-label="PanAfrica team delivering a parcel"></video></figure></div>
+    <div class="cl rv"><div class="head"><h2>The Mabachi family leads PanAfrica.</h2><p data-k="familyIntro">Meet the leadership team and contact the appropriate department directly.</p></div><figure class="clip"><video class="loop" src="/assets/loop-team.mp4" poster="/assets/driver.jpg" muted loop playsinline autoplay preload="none" aria-label="PanAfrica team delivering a parcel"></video></figure></div>
     <div class="fgrid">
       <article class="glass fcard rv"><span class="mono">AM</span><h3 data-k="ceoName">Albert Mabachi</h3><span class="role">CEO</span><span class="ph" data-k="ceoPhone">077 331 5434</span></article>
       <article class="glass fcard rv"><span class="mono">NM</span><h3 data-k="secName">Ndawanikwa Mabachi</h3><span class="role">Secretary</span><a class="ph" data-k="secPhone" href="tel:+263783453077">078 345 3077</a></article>
@@ -414,7 +414,7 @@ footer{padding-block:44px 56px}
           <a data-k="address" href="https://www.google.com/maps/search/?api=1&query=19715+Kelvin+East+Bulawayo" target="_blank" rel="noopener">19715 Kelvin East, Bulawayo</a>
         </div>
         <div class="socials" id="socials"><a href="#" data-social="instagram">Instagram</a></div>
-        <figure class="clip" style="margin-top:26px"><video class="loop" src="assets/loop-sunset.mp4" poster="assets/sunset.jpg" muted loop playsinline autoplay preload="none" aria-label="PanAfrica truck on the highway"></video></figure>
+        <figure class="clip" style="margin-top:26px"><video class="loop" src="/assets/loop-sunset.mp4" poster="/assets/sunset.jpg" muted loop playsinline autoplay preload="none" aria-label="PanAfrica truck on the highway"></video></figure>
       </div>
       <form class="glass quote rv" id="quoteForm" aria-label="Request a quote">
         <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
@@ -431,7 +431,7 @@ footer{padding-block:44px 56px}
 
 <footer class="band">
   <div class="wrap">
-    <div class="foot"><span class="brand">PanAfrica Logistics</span><p>&copy; 2026 PanAfrica Logistics. 19715 Kelvin East, Bulawayo. </p></div>
+    <div class="foot"><span class="brand"><img src="/assets/logo.webp" width="762" height="900" alt="PanAfrica Logistics logo"></span><p>&copy; 2026 PanAfrica Logistics. 19715 Kelvin East, Bulawayo. </p></div>
     <p class="kw">Transport Bulawayo · Truck hire Bulawayo · Bricks and cement delivery Zimbabwe · Building materials transport · Window transport · Family-owned logistics company · PanAfrica</p>
   </div>
 </footer>
@@ -504,7 +504,7 @@ footer{padding-block:44px 56px}
     const bm = new Array(ids.length); let started = false, ready = false, last = -1, done = 0;
     const load = async () => {
       const q = ids.map((_, k) => k);
-      const w = async () => { while (q.length) { const k = q.shift(); try { const r = await fetch(`assets/${dir}/${dir}${String(ids[k]).padStart(3, '0')}.webp`); bm[k] = await createImageBitmap(await r.blob(), opts.resize || {}); } catch (e) {} done++; if (k === 0) last = -1; } };
+      const w = async () => { while (q.length) { const k = q.shift(); try { const r = await fetch(`/assets/${dir}/${dir}${String(ids[k]).padStart(3, '0')}.webp`); bm[k] = await createImageBitmap(await r.blob(), opts.resize || {}); } catch (e) {} done++; if (k === 0) last = -1; } };
       await Promise.all([w(), w(), w(), w(), w(), w()]); ready = true; last = -1; if (opts.onReady) opts.onReady();
     };
     return {
@@ -529,7 +529,7 @@ footer{padding-block:44px 56px}
   /* moving-truck preloader: everything is loaded before the page opens */
   const PHOTO_SOURCES = { bricks: 'https://images.pexels.com/photos/9685872/pexels-photo-9685872.jpeg?auto=compress&cs=tinysrgb&w=1200', cement: 'https://images.pexels.com/photos/40059290/pexels-photo-40059290.jpeg?auto=compress&cs=tinysrgb&w=1200', windows: 'https://images.pexels.com/photos/8423334/pexels-photo-8423334.jpeg?auto=compress&cs=tinysrgb&w=1200', materials: 'https://images.pexels.com/photos/31688484/pexels-photo-31688484.jpeg?auto=compress&cs=tinysrgb&w=1200' };
   const IMGS = ['road', 'wheels', 'cab', 'warehouse', 'scan', 'scan2', 'worker', 'driver', 'aerial', 'sunset', 'bricks', 'cement', 'windows', 'materials']; let imgDone = 0;
-  IMGS.forEach(id => { const m = new Image(); m.onload = m.onerror = () => imgDone++; m.src = id === 'road' ? ROAD_PHOTO : (PHOTO_SOURCES[id] || `assets/${id}.jpg`); });
+  IMGS.forEach(id => { const m = new Image(); m.onload = m.onerror = () => imgDone++; m.src = id === 'road' ? ROAD_PHOTO : (PHOTO_SOURCES[id] || `/assets/${id}.jpg`); });
   const pre = $('#pre'), preBar = $('#preBar'), preTruck = $('#preTruck'), preTxt = $('#preTxt');
   root.classList.add('loading');
   const t0 = performance.now(); let shown = 0;
@@ -589,7 +589,7 @@ footer{padding-block:44px 56px}
   SV.forEach((s, i) => {
     const r = .33 + .08 * i / (SV.length - 1), a = i * .7, t = document.createElement('div'); t.className = 'tile';
     t.style.left = (50 + r * 100 * Math.cos(a)) + '%'; t.style.top = (50 + r * 100 * Math.sin(a)) + '%';
-    t.innerHTML = `<img data-slot="${s[0]}" src="${s[0] === "road" ? ROAD_PHOTO : "assets/" + s[0] + ".jpg"}" alt="${s[1]}">`; spRot.appendChild(t); tiles.push(t);
+    t.innerHTML = `<img data-slot="${s[0]}" src="${s[0] === "road" ? ROAD_PHOTO : "/assets/" + s[0] + ".jpg"}" alt="${s[1]}">`; spRot.appendChild(t); tiles.push(t);
   });
   let spA = -1;
   const setSp = i => {
@@ -664,11 +664,11 @@ footer{padding-block:44px 56px}
   /* All videos are initialized above; modal playback starts when its detail is opened. */
   mVid.autoplay = true; mVid.muted = true; mVid.loop = true; mVid.playsInline = true;
   mVid.setAttribute('autoplay', ''); mVid.setAttribute('playsinline', '');
-  const slotSrc = id => ($(`[data-slot="${id}"]`) || {}).src || `assets/${id}.jpg`;
+  const slotSrc = id => ($(`[data-slot="${id}"]`) || {}).src || `/assets/${id}.jpg`;
   const openInfo = k => {
     const d = INFO[k]; if (!d) return; lastFocus = document.activeElement;
     $('#mTitle').textContent = d[0]; $('#mImg').hidden = !d[1]; mVid.hidden = !d[2]; $('.m-media').hidden = !d[1] && !d[2]; if (d[1]) { $('#mImg').src = slotSrc(d[1]); $('#mImg').alt = d[0]; }
-    $('#mText').innerHTML = typeof d[3] === 'function' ? d[3]() : d[3]; if (d[2]) { mVid.poster = slotSrc(d[1]); mVid.src = `assets/${d[2]}.mp4`; } modal.hidden = false; root.style.overflow = 'hidden'; if (d[2]) mVid.play().catch(() => {}); $('#mX').focus();
+    $('#mText').innerHTML = typeof d[3] === 'function' ? d[3]() : d[3]; if (d[2]) { mVid.poster = slotSrc(d[1]); mVid.src = `/assets/${d[2]}.mp4`; } modal.hidden = false; root.style.overflow = 'hidden'; if (d[2]) mVid.play().catch(() => {}); $('#mX').focus();
   };
   const closeInfo = () => { modal.hidden = true; mVid.pause(); mVid.removeAttribute('src'); mVid.load(); root.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
   $$('.mcard[data-info]').forEach(c => { const m = document.createElement('span'); m.className = 'more'; m.textContent = 'Details +'; c.appendChild(m); });
@@ -690,7 +690,7 @@ footer{padding-block:44px 56px}
   const amsg = t => $('#amsg').textContent = t;
   const buildSlots = () => {
     $('#mode').textContent = apiOK ? 'Live mode: replacements publish for every visitor' : 'Preview mode: replacements show on this device only';
-    $('#slots').innerHTML = SLOTS.map(([id, nm]) => `<div class="glass slot"><img data-slot="${id}" src="${($('[data-slot="' + id + '"]') || {}).src || 'assets/' + id + '.jpg'}" alt="${nm}"><div class="nm">${nm}</div><div class="row"><label class="btn" for="up-${id}">Replace</label><input id="up-${id}" type="file" accept="image/*" data-up="${id}"><button class="btn ghost" type="button" data-reset="${id}">Reset</button></div></div>`).join('');
+    $('#slots').innerHTML = SLOTS.map(([id, nm]) => `<div class="glass slot"><img data-slot="${id}" src="${($('[data-slot="' + id + '"]') || {}).src || '/assets/' + id + '.jpg'}" alt="${nm}"><div class="nm">${nm}</div><div class="row"><label class="btn" for="up-${id}">Replace</label><input id="up-${id}" type="file" accept="image/*" data-up="${id}"><button class="btn ghost" type="button" data-reset="${id}">Reset</button></div></div>`).join('');
   };
   $('#slots').addEventListener('change', async e => {
     const id = e.target.dataset.up, f = e.target.files && e.target.files[0]; if (!id || !f) return;
@@ -705,7 +705,7 @@ footer{padding-block:44px 56px}
   $('#slots').addEventListener('click', async e => {
     const id = e.target.dataset.reset; if (!id) return;
     try { if (apiOK) await fetch(`/api/media/${id}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } }); else await idbDo('readwrite', s => s.delete(id)); } catch (err) {}
-    setSlot(id, `assets/${id}.jpg`); amsg('Original picture restored.');
+    setSlot(id, `/assets/${id}.jpg`); amsg('Original picture restored.');
   });
   $('#unlock').addEventListener('click', async () => {
     const v = $('#tok').value.trim();
