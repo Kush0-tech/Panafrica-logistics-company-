@@ -5,6 +5,8 @@ export async function onRequestGet({ env }) {
   return new Response(o ? await o.text() : '{}', { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 }
 export async function onRequestPost({ env, request }) {
+  if (!env.ADMIN_TOKEN) return new Response('ADMIN_TOKEN secret is not set. Add it in Pages > Settings > Variables and Secrets, then redeploy.', { status: 503 });
+  if (!env.MEDIA) return new Response('MEDIA R2 binding is missing. Add it in Pages > Settings > Bindings, then redeploy.', { status: 503 });
   if (!authed(request, env)) return new Response('Unauthorized', { status: 401 });
   return new Response('ok');
 }

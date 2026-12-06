@@ -817,7 +817,7 @@ footer{padding-block:44px 56px}
       const r = await fetch('/api/content', { method: 'POST', headers: { Authorization: 'Bearer ' + v } });
       if (r.ok) live = true;
       else if (r.status === 401) { $('#gmsg').textContent = 'Wrong passcode.'; return; }
-      else if (v !== CONFIG.previewPasscode) { $('#gmsg').textContent = 'The admin server is not running yet. Check the MEDIA binding and ADMIN_TOKEN, then redeploy.'; return; }
+      else if (v !== CONFIG.previewPasscode) { const why = await r.text().catch(() => ''); $('#gmsg').textContent = r.status === 503 ? (why || 'Admin is not configured: set ADMIN_TOKEN and the MEDIA binding, then redeploy.') : 'Admin server error (HTTP ' + r.status + '). ' + why.slice(0, 120); return; }
     } catch (e) { if (v !== CONFIG.previewPasscode) { $('#gmsg').textContent = 'Cannot reach the admin server.'; return; } }
     if (!live && v !== CONFIG.previewPasscode) { $('#gmsg').textContent = 'Wrong passcode.'; return; }
     if (live) apiOK = true;
