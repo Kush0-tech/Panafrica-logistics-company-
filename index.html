@@ -306,7 +306,7 @@ footer{padding-block:44px 56px}
   <section class="wrap sec" id="metrics">
     <div class="head rv"><h2>A family company that provides for your needs.</h2><p>We produce and provide, and we carry your goods to any part of Zimbabwe.</p></div>
     <div class="mgrid">
-      <article class="mcard rv" data-info="leaders" role="button" tabindex="0"><img data-slot="worker" src="assets/worker.jpg" alt="PanaAfrica team member with a tablet"><div><div class="n" data-count="3">3</div><div class="l">Family leaders</div><p>CEO, secretary and manager lead the company.</p></div></article>
+      <article class="mcard rv" data-info="leaders" role="button" tabindex="0"><img data-slot="worker" src="assets/worker.jpg" alt="PanaAfrica team member with a tablet"><div><div class="n" data-count="4">4</div><div class="l">Family leaders</div><p>CEO, secretary and two managers run the company.</p></div></article>
       <article class="mcard rv" data-info="base" role="button" tabindex="0"><img data-slot="aerial" src="assets/aerial.jpg" alt="Aerial view of a depot"><div><div class="n" data-count="1">1</div><div class="l">Base in Bulawayo</div><p>19715 Kelvin East, Bulawayo.</p></div></article>
       <article class="mcard rv" data-info="lines" role="button" tabindex="0"><img data-slot="wheels" src="assets/wheels.jpg" alt="Heavy truck wheels"><div><div class="n" data-count="3">3</div><div class="l">Direct phone lines</div><p>Call or WhatsApp the people who run it.</p></div></article>
       <article class="mcard rv" data-info="zim" role="button" tabindex="0"><img data-slot="sunset" src="assets/sunset.jpg" alt="PanaAfrica truck on the highway at sunset"><div><div class="n">All</div><div class="l">Of Zimbabwe</div><p>We deliver to any part of the country.</p></div></article>
@@ -381,6 +381,7 @@ footer{padding-block:44px 56px}
       <article class="glass fcard rv"><span class="mono">AM</span><h3 data-k="ceoName">Albert Mabachi</h3><span class="role">CEO</span><span class="ph" data-k="ceoPhone">077 315 734</span></article>
       <article class="glass fcard rv"><span class="mono">NM</span><h3 data-k="secName">Ndawanikwa Mabachi</h3><span class="role">Secretary</span><a class="ph" data-k="secPhone" href="tel:+263783459077">078 345 9077</a></article>
       <article class="glass fcard rv"><span class="mono">PM</span><h3 data-k="mgrName">Panashe Mabachi</h3><span class="role">Manager</span><a class="ph" data-k="mgrPhone" href="tel:+263781357998">078 135 7998</a></article>
+      <article class="glass fcard rv"><span class="mono">KM</span><h3>Kudakwashe Mabachi</h3><span class="role">Manager</span><p>Reach him through any line above.</p></article>
     </div>
   </section>
 
@@ -617,7 +618,7 @@ footer{padding-block:44px 56px}
   /* ---------- Detail modal for cards ---------- */
   const tel = (n, d) => `<a href="tel:+${n}">${d}</a>`;
   const INFO = {
-    leaders: ['Our leadership', 'worker', 'loop-team', () => `<p>PanaAfrica is a family company that produces and provides for your needs.</p><ul><li>CEO: ${curText('ceoName')}</li><li>Secretary: ${curText('secName')}</li><li>Manager: ${curText('mgrName')}</li></ul>`],
+    leaders: ['Our leadership', 'worker', 'loop-team', () => `<p>PanaAfrica is a family company that produces and provides for your needs.</p><ul><li>CEO: ${curText('ceoName')}</li><li>Secretary: ${curText('secName')}</li><li>Managers: ${curText('mgrName')} and Kudakwashe Mabachi</li></ul>`],
     base: ['Our base in Bulawayo', 'aerial', 'loop-aerial', () => `<p>${curText('address')}</p><p>We carry goods to any part of Zimbabwe.</p><p><a href="${mapsHref(curText('address'))}" target="_blank" rel="noopener">Open in maps</a></p>`],
     lines: ['Direct phone lines', 'wheels', 'loop-warehouse', () => `<p>Contact the leadership directly.</p><ul><li>CEO, ${curText('ceoName')}: ${curText('ceoPhone')}</li><li>Secretary, ${curText('secName')}: <a href="${phoneHref(curText('secPhone'))}">${curText('secPhone')}</a></li><li>Manager, ${curText('mgrName')}: <a href="${phoneHref(curText('mgrPhone'))}">${curText('mgrPhone')}</a></li></ul>`],
     zim: ['All of Zimbabwe', 'sunset', 'loop-sunset', '<p>We transport goods to any part of Zimbabwe, carrying bricks, cement, shifting windows and other building materials. You can also hire us for transport.</p>'],
