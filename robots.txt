@@ -1,46 +1,64 @@
 # PanAfrica Logistics — public crawler guidance
 User-agent: *
 Allow: /
+Allow: /api/content
+Allow: /api/media
 Disallow: /admin
 Disallow: /api/
 
 User-agent: Googlebot
 Allow: /
+Allow: /api/content
+Allow: /api/media
 Disallow: /admin
 Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Allow: /api/content
+Allow: /api/media
 Disallow: /admin
 Disallow: /api/
 
 User-agent: GPTBot
 Allow: /
+Allow: /api/content
+Allow: /api/media
 Disallow: /admin
 Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Allow: /api/content
+Allow: /api/media
 Disallow: /admin
 Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Allow: /api/content
+Allow: /api/media
 Disallow: /admin
 Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
+Allow: /api/content
+Allow: /api/media
 Disallow: /admin
 Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Allow: /api/content
+Allow: /api/media
 Disallow: /admin
 Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
+Allow: /api/content
+Allow: /api/media
 Disallow: /admin
 Disallow: /api/
 
