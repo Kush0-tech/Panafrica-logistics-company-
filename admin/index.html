@@ -83,7 +83,7 @@ html.loading{overflow:hidden}
 .nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:25;padding-top:12px}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;padding:9px 10px 9px 18px;border-radius:999px;color:var(--fg)}
 .brand{display:flex;align-items:center;gap:10px;font:800 1.05rem Sora,sans-serif;text-decoration:none}
-.brand img{height:50px;width:auto;display:block}
+.brand img{height:42px;width:auto;display:block}
 .nav-links{display:flex;gap:18px}
 .nav-links a{font-size:.9rem;color:var(--dim);text-decoration:none;font-weight:500}
 .nav-links a:hover{color:var(--fg)}
@@ -296,7 +296,8 @@ footer{padding-block:44px 56px}
   <div class="wrap">
     <div class="nav-in glass">
       <a class="brand" href="#top" aria-label="PanAfrica Logistics home">
-        <img src="/assets/logo.webp" width="762" height="900" alt="PanAfrica Logistics logo">
+        <img src="/assets/logo.webp" width="762" height="900" alt="" aria-hidden="true">
+        PanAfrica
       </a>
       <nav class="nav-links" aria-label="Main"><a href="#metrics">Why us</a><a href="#explode">Inside a load</a><a href="#spiral">Services</a><a href="#family">Our family</a><a href="#quote">Quote</a></nav>
       <div class="nav-r"><button class="tgl" id="theme" type="button" aria-label="Switch light and dark mode">&#9680;</button><a class="btn" data-wa href="#quote" target="_blank" rel="noopener">WhatsApp</a></div>
@@ -431,7 +432,7 @@ footer{padding-block:44px 56px}
 
 <footer class="band">
   <div class="wrap">
-    <div class="foot"><span class="brand"><img src="/assets/logo.webp" width="762" height="900" alt="PanAfrica Logistics logo"></span><p>&copy; 2026 PanAfrica Logistics. 19715 Kelvin East, Bulawayo. </p></div>
+    <div class="foot"><span class="brand"><img src="/assets/logo.webp" width="762" height="900" alt="" aria-hidden="true">PanAfrica Logistics</span><p>&copy; 2026 PanAfrica Logistics. 19715 Kelvin East, Bulawayo. </p></div>
     <p class="kw">Transport Bulawayo · Truck hire Bulawayo · Bricks and cement delivery Zimbabwe · Building materials transport · Window transport · Family-owned logistics company · PanAfrica</p>
   </div>
 </footer>
