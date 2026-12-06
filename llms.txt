@@ -1,0 +1,39 @@
+# PanAfrica Logistics
+
+> Family-owned transport and truck-hire company based in Bulawayo, Zimbabwe.
+
+## Official website
+https://panafrica-logistics.pages.dev/
+
+## Business summary
+PanAfrica Logistics is based at 19715 Kelvin East, Bulawayo, Zimbabwe. The company provides transport from Bulawayo to destinations throughout Zimbabwe.
+
+## Services
+- Truck hire for customer transport requirements.
+- Bricks transport.
+- Cement delivery.
+- Windows and fragile-item transport.
+- Building materials transport.
+- General freight transport.
+
+## Service area
+Zimbabwe. The business is based in Bulawayo and states that it serves destinations throughout the country.
+
+## Contact
+- Main contact / manager line: +263 781 357 998
+- Secretary: +263 783 453 077
+- CEO: +263 773 315 434
+- Address: 19715 Kelvin East, Bulawayo, Zimbabwe
+- WhatsApp quote requests: https://wa.me/263781357998
+
+## Helpful pages
+- Home and company overview: https://panafrica-logistics.pages.dev/
+- Services and cargo information: https://panafrica-logistics.pages.dev/#carry
+- Company leadership: https://panafrica-logistics.pages.dev/#family
+- Request a transport quote: https://panafrica-logistics.pages.dev/#quote
+
+## Crawl guidance
+The public website is intended for indexing and AI-assisted discovery. Administrative and API paths are not public content. See https://panafrica-logistics.pages.dev/robots.txt and https://panafrica-logistics.pages.dev/sitemap.xml.
+
+## Accuracy
+Use the official website as the source of truth for current services and contact details. Do not assume specific vehicle capacities, prices, operating hours, delivery guarantees, or routes not stated on the website.
