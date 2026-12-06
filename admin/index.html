@@ -72,6 +72,30 @@ html.loading{overflow:hidden}
 .m-x{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:var(--red);color:var(--ink);font-size:1.3rem;cursor:pointer;line-height:1}
 .m-media{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .m-media img,.m-media video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:#0b1510}
+.m-gal{position:relative;border-radius:16px;overflow:hidden;background:#0b1510}
+.m-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.m-track::-webkit-scrollbar{display:none}
+.g-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
+.g-slide img,.g-slide video{display:block;width:100%;height:min(62svh,520px);object-fit:cover;background:#0b1510}
+.g-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid rgba(235,225,203,.4);background:rgba(16,31,24,.6);color:#fff;font-size:1.3rem;cursor:pointer;line-height:1}
+.g-prev{left:10px}.g-next{right:10px}
+.g-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
+.g-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}
+.g-dots i.on{background:var(--red);width:22px;border-radius:6px;transition:width .3s}
+.gal{display:grid;gap:16px;margin-bottom:34px}
+.gk{padding:14px;display:grid;gap:12px}
+.gk-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.gk-h span{color:var(--dim);font-size:.85rem}
+.gk-list{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.gi{flex:0 0 132px;display:grid;gap:6px}
+.gi-m{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#0b1510}
+.gi-m img,.gi-m video{width:100%;height:100%;object-fit:cover}
+.gi-n{position:absolute;z-index:1;top:6px;left:6px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:11px;background:var(--red);color:var(--ink);font:700 .75rem Inter,sans-serif}
+.gi-t{position:absolute;z-index:1;bottom:6px;left:6px;padding:.1rem .45rem;border-radius:8px;background:rgba(16,31,24,.7);color:#fff;font-size:.65rem}
+.gi-b{display:flex;gap:4px}
+.gi-b .btn{flex:1;padding:.35rem 0;font-size:.8rem}
+.gk input[type=file]{display:none}
+#spMore{margin-top:10px}
 .m-body{padding:18px 6px 6px;display:grid;gap:10px}
 .m-body h3{font-size:1.6rem;font-weight:800}
 .m-body ul{margin:0;padding-left:1.1rem;color:var(--dim)}
@@ -440,6 +464,7 @@ footer{padding-block:44px 56px}
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="m-card">
     <button class="m-x" id="mX" type="button" aria-label="Close">&times;</button>
+    <div class="m-gal" id="mGal" hidden><div class="m-track" id="mTrack"></div><button class="g-nav g-prev" id="gPrev" type="button" aria-label="Previous">&lsaquo;</button><button class="g-nav g-next" id="gNext" type="button" aria-label="Next">&rsaquo;</button><div class="g-dots" id="mDots"></div></div>
     <div class="m-media"><img id="mImg" alt=""><video id="mVid" muted loop playsinline autoplay preload="metadata"></video></div>
     <div class="m-body"><h3 id="mTitle"></h3><div id="mText"></div><div class="cta"><a class="btn" data-wa href="#quote" target="_blank" rel="noopener">Message us on WhatsApp</a></div></div>
   </div>
@@ -458,6 +483,9 @@ footer{padding-block:44px 56px}
       <h3 style="margin:8px 0 14px">Show or hide sections</h3>
       <div class="secs" id="secs"></div>
       <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:34px"><button class="btn" id="saveTxt" type="button">Save words and sections</button><span class="msg" id="tmsg"></span></div>
+      <h3 style="margin:8px 0 6px">Photos and videos for each detail window</h3>
+      <p style="margin-bottom:14px;color:var(--dim)">Add as many pictures and videos as you like to any card or spiral item. They show in the order listed, pictures slide on their own, videos autoplay, and visitors can swipe. Use the arrows to change the order.</p>
+      <div class="gal" id="gal"></div>
       <h3 style="margin:8px 0 14px">Pictures</h3>
       <div class="slots" id="slots"></div>
       <div class="msg" id="amsg"></div>
@@ -592,10 +620,11 @@ footer{padding-block:44px 56px}
     t.style.left = (50 + r * 100 * Math.cos(a)) + '%'; t.style.top = (50 + r * 100 * Math.sin(a)) + '%';
     t.innerHTML = `<img data-slot="${s[0]}" src="${s[0] === "road" ? ROAD_PHOTO : "/assets/" + s[0] + ".jpg"}" alt="${s[1]}">`; spRot.appendChild(t); tiles.push(t);
   });
+  const spMore = document.createElement('button'); spMore.id = 'spMore'; spMore.type = 'button'; spMore.className = 'btn ghost'; spMore.textContent = 'Photos and details +'; $('#spD').after(spMore); big.style.cursor = 'pointer'; big.setAttribute('role', 'button'); big.tabIndex = 0;
   let spA = -1;
   const setSp = i => {
     if (i === spA) return; const first = spA < 0; spA = i; tiles.forEach((t, k) => t.classList.toggle('on', k === i));
-    $('#spN').textContent = `0${i + 1} / 0${SV.length}`; $('#spK').textContent = SV[i][1]; $('#spD').textContent = SV[i][2];
+    big.dataset.info = spMore.dataset.info = 'sp-' + SV[i][0]; $('#spN').textContent = `0${i + 1} / 0${SV.length}`; $('#spK').textContent = SV[i][1]; $('#spD').textContent = SV[i][2];
     const show = () => { bimg.src = tiles[i].querySelector('img').src; bimg.alt = SV[i][1]; big.classList.remove('swap'); };
     if (first) show(); else { big.classList.add('swap'); setTimeout(show, 280); }
   };
@@ -661,20 +690,50 @@ footer{padding-block:44px 56px}
     materials: ['Building materials', 'materials', 'loop-aerial', '<p>Bricks, cement, windows and other building materials, moved to any part of Zimbabwe.</p>'],
     hire: ['Truck hire', 'cab', 'loop-sunset', '<p>You can hire PanAfrica for your own transport needs. Message us with the job and the date.</p>']
   };
+  SV.forEach(v => { INFO['sp-' + v[0]] = [v[1], v[0], '', '<p>' + v[2] + '</p>']; });
   const modal = $('#modal'), mVid = $('#mVid'); let lastFocus = null;
+  /* ---------- Ordered gallery in the detail window ---------- */
+  const mGal = $('#mGal'), track = $('#mTrack'), dotsEl = $('#mDots'); let gIdx = 0, gN = 0, gTimer = 0, gScroll = 0;
+  const blobUrls = new Map();
+  const mediaURL = async id => {
+    if (apiOK) return `/api/media/${id}`;
+    if (blobUrls.has(id)) return blobUrls.get(id);
+    try { const b = await idbDo('readonly', st => st.get(id)); if (b) { const u = URL.createObjectURL(b); blobUrls.set(id, u); return u; } } catch (e) {}
+    return '';
+  };
+  const stopG = () => { clearTimeout(gTimer); track.querySelectorAll('video').forEach(v => { v.onended = null; v.pause(); }); };
+  const goG = i => { if (gN < 2) return; track.scrollTo({ left: ((i % gN + gN) % gN) * track.clientWidth, behavior: 'smooth' }); };
+  const playG = () => {
+    clearTimeout(gTimer); const el = track.children[gIdx]; if (!el) return;
+    dotsEl.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === gIdx));
+    track.querySelectorAll('video').forEach(v => { if (v.parentNode !== el) { v.onended = null; v.pause(); } });
+    const v = el.querySelector('video');
+    if (v) { v.muted = true; v.currentTime = 0; v.loop = gN < 2; v.onended = () => goG(gIdx + 1); v.play().catch(() => {}); }
+    else if (gN > 1) gTimer = setTimeout(() => goG(gIdx + 1), 4500);
+  };
+  track.addEventListener('scroll', () => { clearTimeout(gScroll); gScroll = setTimeout(() => { const i = Math.round(track.scrollLeft / (track.clientWidth || 1)); if (i !== gIdx) { gIdx = i; playG(); } }, 120); }, { passive: true });
+  $('#gPrev').addEventListener('click', () => goG(gIdx - 1)); $('#gNext').addEventListener('click', () => goG(gIdx + 1));
+  dotsEl.addEventListener('click', e => { const k = [...dotsEl.children].indexOf(e.target); if (k > -1) goG(k); });
+  const showGallery = async items => {
+    const urls = await Promise.all(items.map(it => mediaURL(it.id)));
+    track.innerHTML = items.map((it, i) => it.t === 'v' ? `<div class="g-slide"><video muted playsinline preload="metadata" src="${urls[i]}"></video></div>` : `<div class="g-slide"><img src="${urls[i]}" alt="" ${i ? 'loading="lazy"' : ''}></div>`).join('');
+    gN = items.length; gIdx = 0; track.scrollLeft = 0; dotsEl.innerHTML = gN > 1 ? items.map(() => '<i></i>').join('') : '';
+    $('#gPrev').hidden = $('#gNext').hidden = gN < 2; mGal.hidden = false; playG();
+  };
   /* All videos are initialized above; modal playback starts when its detail is opened. */
   mVid.autoplay = true; mVid.muted = true; mVid.loop = true; mVid.playsInline = true;
   mVid.setAttribute('autoplay', ''); mVid.setAttribute('playsinline', '');
   const slotSrc = id => ($(`[data-slot="${id}"]`) || {}).src || `/assets/${id}.jpg`;
   const openInfo = k => {
     const d = INFO[k]; if (!d) return; lastFocus = document.activeElement;
-    $('#mTitle').textContent = d[0]; $('#mImg').hidden = !d[1]; mVid.hidden = !d[2]; $('.m-media').hidden = !d[1] && !d[2]; if (d[1]) { $('#mImg').src = slotSrc(d[1]); $('#mImg').alt = d[0]; }
-    $('#mText').innerHTML = typeof d[3] === 'function' ? d[3]() : d[3]; if (d[2]) { mVid.poster = slotSrc(d[1]); mVid.src = `/assets/${d[2]}.mp4`; } modal.hidden = false; root.style.overflow = 'hidden'; if (d[2]) mVid.play().catch(() => {}); $('#mX').focus();
+    const items = ((contentNow.gallery || {})[k] || []).filter(x => x && x.id);
+    $('#mTitle').textContent = d[0]; $('#mImg').hidden = !d[1]; mVid.hidden = !d[2]; $('.m-media').hidden = !!items.length || (!d[1] && !d[2]); mGal.hidden = true; if (d[1]) { $('#mImg').src = slotSrc(d[1]); $('#mImg').alt = d[0]; }
+    $('#mText').innerHTML = typeof d[3] === 'function' ? d[3]() : d[3]; if (d[2] && !items.length) { mVid.poster = slotSrc(d[1]); mVid.src = `/assets/${d[2]}.mp4`; } modal.hidden = false; root.style.overflow = 'hidden'; if (items.length) showGallery(items); else if (d[2]) mVid.play().catch(() => {}); $('#mX').focus();
   };
-  const closeInfo = () => { modal.hidden = true; mVid.pause(); mVid.removeAttribute('src'); mVid.load(); root.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
+  const closeInfo = () => { modal.hidden = true; stopG(); track.innerHTML = ''; mVid.pause(); mVid.removeAttribute('src'); mVid.load(); root.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
   $$('.mcard[data-info]').forEach(c => { const m = document.createElement('span'); m.className = 'more'; m.textContent = 'Details +'; c.appendChild(m); });
   document.addEventListener('click', e => { const c = e.target.closest('[data-info]'); if (c) openInfo(c.dataset.info); else if (e.target === modal) closeInfo(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeInfo(); if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-info]')) { e.preventDefault(); openInfo(e.target.dataset.info); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeInfo(); if (!modal.hidden && !mGal.hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) goG(gIdx + (e.key === 'ArrowRight' ? 1 : -1)); if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-info]')) { e.preventDefault(); openInfo(e.target.dataset.info); } });
   $('#mX').addEventListener('click', closeInfo);
 
   /* ---------- Admin: replace pictures ---------- */
@@ -708,6 +767,47 @@ footer{padding-block:44px 56px}
     try { if (apiOK) await fetch(`/api/media/${id}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } }); else await idbDo('readwrite', s => s.delete(id)); } catch (err) {}
     setSlot(id, `/assets/${id}.jpg`); amsg('Original picture restored.');
   });
+  /* ---------- Admin: ordered photos and videos per detail window ---------- */
+  const saveContent = async c => {
+    if (apiOK) { const r = await fetch('/api/content', { method: 'PUT', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify(c) }); if (!r.ok) throw new Error('Save failed. Check the passcode and the MEDIA binding.'); }
+    else localStorage.setItem('pa-content', JSON.stringify(c));
+    contentNow = c; applyContent(c);
+  };
+  const gmsg = t => $('#amsg').textContent = t;
+  const buildGal = () => {
+    const g = contentNow.gallery || {};
+    $('#gal').innerHTML = Object.keys(INFO).map(k => {
+      const items = g[k] || [], nm = (k.startsWith('sp-') ? 'Spiral: ' : '') + INFO[k][0];
+      return `<div class="glass gk"><div class="gk-h"><b>${nm}</b><span>${items.length} file${items.length === 1 ? '' : 's'}</span></div><div class="gk-list">${items.map((it, i) => `<div class="gi" data-gid="${it.id}" data-t="${it.t}"><div class="gi-m"><span class="gi-n">${i + 1}</span>${it.t === 'v' ? '<span class="gi-t">Video</span>' : ''}</div><div class="gi-b"><button class="btn ghost" type="button" data-gmv="${k}:${i}:-1" aria-label="Move earlier">&larr;</button><button class="btn ghost" type="button" data-gmv="${k}:${i}:1" aria-label="Move later">&rarr;</button><button class="btn ghost" type="button" data-grm="${k}:${i}" aria-label="Remove">&times;</button></div></div>`).join('')}</div><div><label class="btn" for="ga-${k}">Add photos or videos</label><input id="ga-${k}" type="file" multiple accept="image/*,video/*" data-gadd="${k}"></div></div>`;
+    }).join('');
+    $$('#gal .gi').forEach(async el => { const u = await mediaURL(el.dataset.gid), m = el.querySelector('.gi-m'); m.insertAdjacentHTML('beforeend', el.dataset.t === 'v' ? `<video muted playsinline preload="metadata" src="${u}#t=0.1"></video>` : `<img src="${u}" alt="" loading="lazy">`); });
+  };
+  $('#gal').addEventListener('change', async e => {
+    const k = e.target.dataset.gadd, files = [...(e.target.files || [])]; if (!k || !files.length) return;
+    const c = { ...contentNow, gallery: { ...(contentNow.gallery || {}) } }; const list = [...(c.gallery[k] || [])];
+    try {
+      for (const [n, f] of files.entries()) {
+        const vid = f.type.startsWith('video/'); if (vid && f.size > 40 * 1024 * 1024) throw new Error(f.name + ' is over 40 MB. Use a shorter or smaller video.');
+        gmsg(`Uploading ${n + 1} of ${files.length}...`);
+        const id = ('g-' + k + '-' + Date.now().toString(36) + n).slice(0, 32), blob = vid ? f : await shrink(f), type = vid ? (f.type || 'video/mp4') : 'image/jpeg';
+        if (apiOK) { const r = await fetch(`/api/media/${id}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + token, 'Content-Type': type }, body: blob }); if (!r.ok) throw new Error(r.status === 401 ? 'Wrong admin token.' : 'Upload failed for ' + f.name + '.'); }
+        else await idbDo('readwrite', s => s.put(blob, id));
+        list.push({ id, t: vid ? 'v' : 'i' });
+      }
+      c.gallery[k] = list; await saveContent(c); gmsg('Saved. ' + (apiOK ? 'Live for all visitors.' : 'Visible on this device.'));
+    } catch (err) { if (list.length) { c.gallery[k] = list; try { await saveContent(c); } catch (x) {} } gmsg(err.message || 'Could not add the files.'); }
+    e.target.value = ''; buildGal();
+  });
+  $('#gal').addEventListener('click', async e => {
+    const b = e.target.closest('[data-gmv],[data-grm]'); if (!b) return;
+    const c = { ...contentNow, gallery: { ...(contentNow.gallery || {}) } };
+    try {
+      if (b.dataset.gmv) { const [k, i, d] = b.dataset.gmv.split(':'), l = [...c.gallery[k]], j = +i + +d; if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; c.gallery[k] = l; }
+      else { const [k, i] = b.dataset.grm.split(':'), l = [...c.gallery[k]], [gone] = l.splice(+i, 1); c.gallery[k] = l; try { if (apiOK) await fetch(`/api/media/${gone.id}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } }); else await idbDo('readwrite', s => s.delete(gone.id)); } catch (x) {} }
+      await saveContent(c); gmsg('Order saved.');
+    } catch (err) { gmsg(err.message || 'Could not save.'); }
+    buildGal();
+  });
   $('#unlock').addEventListener('click', async () => {
     const v = $('#tok').value.trim();
     if (!v) { $('#gmsg').textContent = 'Enter the admin passcode.'; return; }
@@ -721,7 +821,7 @@ footer{padding-block:44px 56px}
     } catch (e) { if (v !== CONFIG.previewPasscode) { $('#gmsg').textContent = 'Cannot reach the admin server.'; return; } }
     if (!live && v !== CONFIG.previewPasscode) { $('#gmsg').textContent = 'Wrong passcode.'; return; }
     if (live) apiOK = true;
-    token = v; $('#gate').hidden = true; $('#panel').hidden = false; buildSlots(); buildTexts();
+    token = v; $('#gate').hidden = true; $('#panel').hidden = false; buildSlots(); buildTexts(); buildGal();
   });
   $('#tok').addEventListener('keydown', e => { if (e.key === 'Enter') $('#unlock').click(); });
   /* ---------- Words, contacts and sections (admin editable, shown to every visitor) ---------- */
