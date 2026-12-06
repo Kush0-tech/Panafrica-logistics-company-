@@ -217,6 +217,12 @@ footer{padding-block:44px 56px}
 .rv.in{opacity:1;transform:none}
 
 /* Admin */
+.texts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:26px}
+.texts label{display:grid;gap:6px;font-size:.88rem;color:var(--dim);font-weight:600}
+.texts input{font:inherit;color:var(--fg);background:var(--field);border:1px solid var(--edge);border-radius:14px;padding:.75rem .9rem;width:100%;min-width:0;font-weight:500}
+.secs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-bottom:26px}
+.secs label{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:600}
+.secs input{width:18px;height:18px;accent-color:var(--red)}
 .adm{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--fg);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 24px) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
 .adm-in{max-width:1100px;margin:0 auto}
 .adm-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
@@ -387,11 +393,11 @@ footer{padding-block:44px 56px}
 
   <!-- FAMILY -->
   <section class="wrap sec" id="family">
-    <div class="cl rv"><div class="head"><h2>The Mabachi family leads PanAfrica.</h2><p>Meet the leadership team and contact the appropriate department directly.</p></div><figure class="clip"><video class="loop" src="assets/loop-team.mp4" poster="assets/driver.jpg" muted loop playsinline autoplay preload="none" aria-label="PanAfrica team delivering a parcel"></video></figure></div>
+    <div class="cl rv"><div class="head"><h2>The Mabachi family leads PanAfrica.</h2><p data-k="familyIntro">Meet the leadership team and contact the appropriate department directly.</p></div><figure class="clip"><video class="loop" src="assets/loop-team.mp4" poster="assets/driver.jpg" muted loop playsinline autoplay preload="none" aria-label="PanAfrica team delivering a parcel"></video></figure></div>
     <div class="fgrid">
-      <article class="glass fcard rv"><span class="mono">AM</span><h3>Albert Mabachi</h3><span class="role">CEO</span><span class="ph">077 331 5434</span></article>
-      <article class="glass fcard rv"><span class="mono">NM</span><h3>Ndawanikwa Mabachi</h3><span class="role">Secretary</span><a class="ph" href="tel:+263783453077">078 345 3077</a></article>
-      <article class="glass fcard rv"><span class="mono">AP</span><h3>Albert Panashe Mabachi</h3><span class="role">Manager</span><a class="ph" href="tel:+263781357998">078 135 7998</a></article>
+      <article class="glass fcard rv"><span class="mono">AM</span><h3 data-k="ceoName">Albert Mabachi</h3><span class="role">CEO</span><span class="ph" data-k="ceoPhone">077 331 5434</span></article>
+      <article class="glass fcard rv"><span class="mono">NM</span><h3 data-k="secName">Ndawanikwa Mabachi</h3><span class="role">Secretary</span><a class="ph" data-k="secPhone" href="tel:+263783453077">078 345 3077</a></article>
+      <article class="glass fcard rv"><span class="mono">AP</span><h3 data-k="mgrName">Panashe Mabachi</h3><span class="role">Manager</span><a class="ph" data-k="mgrPhone" href="tel:+263781357998">078 135 7998</a></article>
       <article class="glass fcard rv"><span class="mono">KM</span><h3>Kudakwashe Mabachi</h3><span class="role">Manager</span><p>Reach him through any line above.</p></article>
     </div>
   </section>
@@ -403,9 +409,9 @@ footer{padding-block:44px 56px}
         <h2>Talk to PanAfrica.</h2>
         <p style="margin-top:16px">Send your load details and we reply with a price. The form prepares a WhatsApp message for you.</p>
         <div class="clist">
-          <a data-wa href="#quote" target="_blank" rel="noopener">WhatsApp: 078 135 7998</a>
-          <p>Secretary: 078 345 3077</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=19715+Kelvin+East+Bulawayo" target="_blank" rel="noopener">19715 Kelvin East, Bulawayo</a>
+          <a data-wa href="#quote" target="_blank" rel="noopener">WhatsApp: <span data-k="mgrPhone">078 135 7998</span></a>
+          <p>Secretary: <span data-k="secPhone">078 345 3077</span></p>
+          <a data-k="address" href="https://www.google.com/maps/search/?api=1&query=19715+Kelvin+East+Bulawayo" target="_blank" rel="noopener">19715 Kelvin East, Bulawayo</a>
         </div>
         <div class="socials" id="socials"><a href="#" data-social="instagram">Instagram</a></div>
         <figure class="clip" style="margin-top:26px"><video class="loop" src="assets/loop-sunset.mp4" poster="assets/sunset.jpg" muted loop playsinline autoplay preload="none" aria-label="PanAfrica truck on the highway"></video></figure>
@@ -446,6 +452,12 @@ footer{padding-block:44px 56px}
     <div id="panel" hidden>
       <span class="mode" id="mode"></span>
       <p style="margin-bottom:20px">Replace any picture with a real company photo. Visitors cannot upload anything; only this panel changes the site's images.</p>
+      <h3 style="margin:8px 0 14px">Words and contacts</h3>
+      <div class="texts" id="texts"></div>
+      <h3 style="margin:8px 0 14px">Show or hide sections</h3>
+      <div class="secs" id="secs"></div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:34px"><button class="btn" id="saveTxt" type="button">Save words and sections</button><span class="msg" id="tmsg"></span></div>
+      <h3 style="margin:8px 0 14px">Pictures</h3>
       <div class="slots" id="slots"></div>
       <div class="msg" id="amsg"></div>
     </div>
@@ -638,9 +650,9 @@ footer{padding-block:44px 56px}
   /* ---------- Detail modal for cards ---------- */
   const tel = (n, d) => `<a href="tel:+${n}">${d}</a>`;
   const INFO = {
-    leaders: ['Four family members', '', '', '<p>Four members of the Mabachi family lead and manage PanAfrica Logistics.</p><ul><li>CEO: Albert Mabachi</li><li>Secretary: Ndawanikwa Mabachi</li><li>Managers: Albert Panashe Mabachi and Kudakwashe Mabachi</li></ul>'],
-    base: ['Our base in Bulawayo', '', 'loop-aerial', '<p>19715 Kelvin East, Bulawayo.</p><p>We work from Bulawayo and carry goods to any part of Zimbabwe.</p><p><a href="https://www.google.com/maps/search/?api=1&query=19715+Kelvin+East+Bulawayo" target="_blank" rel="noopener">Open in maps</a></p>'],
-    lines: ['Direct phone lines', 'wheels', 'loop-warehouse', `<p>Contact our team directly using any of the numbers below.</p><ul><li>CEO, Albert Mabachi: 077 331 5434</li><li>Secretary, Ndawanikwa Mabachi: ${tel('263783453077', '078 345 3077')}</li><li>Manager, Albert Panashe Mabachi: ${tel('263781357998', '078 135 7998')}</li></ul>`],
+    leaders: ['Four family members', '', '', () => `<p>Four members of the Mabachi family lead and manage PanAfrica Logistics.</p><ul><li>CEO: ${curText('ceoName')}</li><li>Secretary: ${curText('secName')}</li><li>Managers: ${curText('mgrName')} and Kudakwashe Mabachi</li></ul>`],
+    base: ['Our base in Bulawayo', '', 'loop-aerial', () => `<p>${curText('address')}</p><p>We work from Bulawayo and carry goods to any part of Zimbabwe.</p><p><a href="${mapsHref(curText('address'))}" target="_blank" rel="noopener">Open in maps</a></p>`],
+    lines: ['Direct phone lines', 'wheels', 'loop-warehouse', () => `<p>Contact our team directly using any of the numbers below.</p><ul><li>CEO, ${curText('ceoName')}: ${curText('ceoPhone')}</li><li>Secretary, ${curText('secName')}: <a href="${phoneHref(curText('secPhone'))}">${curText('secPhone')}</a></li><li>Manager, ${curText('mgrName')}: <a href="${phoneHref(curText('mgrPhone'))}">${curText('mgrPhone')}</a></li></ul>`],
     zim: ['All of Zimbabwe', 'sunset', 'loop-sunset', '<p>We transport goods to any part of Zimbabwe, carrying bricks, cement, shifting windows and other building materials. You can also hire us for transport.</p>'],
     bricks: ['Bricks', 'bricks', 'loop-warehouse', '<p>Heavy loads stacked and secured for the road. Tell us where to pick up and where to deliver.</p>'],
     cement: ['Cement', 'cement', 'loop-warehouse', '<p>Cement carried to your site with care. Send us the amount and the address.</p>'],
@@ -656,7 +668,7 @@ footer{padding-block:44px 56px}
   const openInfo = k => {
     const d = INFO[k]; if (!d) return; lastFocus = document.activeElement;
     $('#mTitle').textContent = d[0]; $('#mImg').hidden = !d[1]; mVid.hidden = !d[2]; $('.m-media').hidden = !d[1] && !d[2]; if (d[1]) { $('#mImg').src = slotSrc(d[1]); $('#mImg').alt = d[0]; }
-    $('#mText').innerHTML = d[3]; if (d[2]) { mVid.poster = slotSrc(d[1]); mVid.src = `assets/${d[2]}.mp4`; } modal.hidden = false; root.style.overflow = 'hidden'; if (d[2]) mVid.play().catch(() => {}); $('#mX').focus();
+    $('#mText').innerHTML = typeof d[3] === 'function' ? d[3]() : d[3]; if (d[2]) { mVid.poster = slotSrc(d[1]); mVid.src = `assets/${d[2]}.mp4`; } modal.hidden = false; root.style.overflow = 'hidden'; if (d[2]) mVid.play().catch(() => {}); $('#mX').focus();
   };
   const closeInfo = () => { modal.hidden = true; mVid.pause(); mVid.removeAttribute('src'); mVid.load(); root.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
   $$('.mcard[data-info]').forEach(c => { const m = document.createElement('span'); m.className = 'more'; m.textContent = 'Details +'; c.appendChild(m); });
@@ -695,14 +707,76 @@ footer{padding-block:44px 56px}
     try { if (apiOK) await fetch(`/api/media/${id}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } }); else await idbDo('readwrite', s => s.delete(id)); } catch (err) {}
     setSlot(id, `assets/${id}.jpg`); amsg('Original picture restored.');
   });
-  $('#unlock').addEventListener('click', () => {
+  $('#unlock').addEventListener('click', async () => {
     const v = $('#tok').value.trim();
     if (!v) { $('#gmsg').textContent = 'Enter the admin passcode.'; return; }
-    if (!apiOK && v !== CONFIG.previewPasscode) { $('#gmsg').textContent = 'Wrong passcode.'; return; }
-    token = v; $('#gate').hidden = true; $('#panel').hidden = false; buildSlots();
+    $('#gmsg').textContent = 'Checking...';
+    let live = false;
+    try {
+      const r = await fetch('/api/content', { method: 'POST', headers: { Authorization: 'Bearer ' + v } });
+      if (r.ok) live = true;
+      else if (r.status === 401) { $('#gmsg').textContent = 'Wrong passcode.'; return; }
+      else if (v !== CONFIG.previewPasscode) { $('#gmsg').textContent = 'The admin server is not running yet. Check the MEDIA binding and ADMIN_TOKEN, then redeploy.'; return; }
+    } catch (e) { if (v !== CONFIG.previewPasscode) { $('#gmsg').textContent = 'Cannot reach the admin server.'; return; } }
+    if (!live && v !== CONFIG.previewPasscode) { $('#gmsg').textContent = 'Wrong passcode.'; return; }
+    if (live) apiOK = true;
+    token = v; $('#gate').hidden = true; $('#panel').hidden = false; buildSlots(); buildTexts();
   });
   $('#tok').addEventListener('keydown', e => { if (e.key === 'Enter') $('#unlock').click(); });
-  const route = () => { const on = /^\/admin\/?$/.test(location.pathname); $('#adm').hidden = !on; document.documentElement.style.overflow = on ? 'hidden' : ''; };
+  /* ---------- Words, contacts and sections (admin editable, shown to every visitor) ---------- */
+  const KEYS = [['ceoName', 'CEO name'], ['ceoPhone', 'CEO phone (full number)'], ['secName', 'Secretary name'], ['secPhone', 'Secretary phone'], ['mgrName', 'Manager name'], ['mgrPhone', 'Manager phone'], ['address', 'Address'], ['familyIntro', 'Family section sentence'], ['whatsapp', 'WhatsApp number (digits with country code, no +)']];
+  const SECS = [['metrics', 'Metrics'], ['explode', 'Inside every load'], ['spiral', 'Services spiral'], ['carry', 'What we carry'], ['family', 'Our family'], ['quote', 'Contact and quote']];
+  const curText = k => { const el = document.querySelector(`[data-k="${k}"]`); return el ? el.textContent : ''; };
+  const phoneHref = v => 'tel:+263' + v.replace(/\D/g, '').replace(/^0/, '');
+  const mapsHref = v => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v);
+  let contentNow = {};
+  const applyContent = c => {
+    c = c || {};
+    Object.entries(c).forEach(([k, v]) => {
+      if (k === 'hidden' || k === 'whatsapp' || typeof v !== 'string') return;
+      document.querySelectorAll(`[data-k="${k}"]`).forEach(el => {
+        el.textContent = v;
+        if (el.tagName === 'A' && /Phone$/.test(k)) el.href = phoneHref(v);
+        if (el.tagName === 'A' && k === 'address') el.href = mapsHref(v);
+      });
+    });
+    if (c.whatsapp) CONFIG.whatsapp = c.whatsapp.replace(/\D/g, '');
+    $$('[data-wa]').forEach(a => a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hello PanAfrica Logistics, I would like a quote.')}`);
+    buildWA();
+    SECS.forEach(([id]) => { const s = document.getElementById(id); if (s) s.hidden = (c.hidden || []).includes(id); });
+  };
+  const loadContent = async () => {
+    let c = null;
+    try { const r = await fetch('/api/content', { cache: 'no-store' }); if (r.ok) c = await r.json(); } catch (e) {}
+    if (!c) { try { c = JSON.parse(localStorage.getItem('pa-content') || 'null'); } catch (e) {} }
+    contentNow = c || {}; applyContent(contentNow);
+  };
+  loadContent();
+  const buildTexts = () => {
+    $('#texts').innerHTML = KEYS.map(([k, l]) => {
+      const val = k === 'whatsapp' ? (contentNow.whatsapp || CONFIG.whatsapp) : (contentNow[k] ?? curText(k));
+      return `<label>${l}<input data-tk="${k}" value="${String(val).replace(/"/g, '&quot;')}"></label>`;
+    }).join('');
+    const hid = contentNow.hidden || [];
+    $('#secs').innerHTML = SECS.map(([id, l]) => `<label><input type="checkbox" data-sec="${id}" ${hid.includes(id) ? '' : 'checked'}> ${l}</label>`).join('');
+  };
+  $('#saveTxt').addEventListener('click', async () => {
+    const c = { ...contentNow };
+    $$('[data-tk]').forEach(i => c[i.dataset.tk] = i.value.trim());
+    c.hidden = $$('[data-sec]').filter(i => !i.checked).map(i => i.dataset.sec);
+    const msg = t => $('#tmsg').textContent = t;
+    msg('Saving...');
+    try {
+      if (apiOK) {
+        const r = await fetch('/api/content', { method: 'PUT', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify(c) });
+        if (!r.ok) throw new Error('Save failed. Check the passcode and the MEDIA binding.');
+        msg('Saved. Visitors see these changes now.');
+      } else { localStorage.setItem('pa-content', JSON.stringify(c)); msg('Saved on this device only (preview mode).'); }
+      contentNow = c; applyContent(c);
+    } catch (e) { msg(e.message || 'Could not save.'); }
+  });
+
+    const route = () => { const on = /^\/admin\/?$/.test(location.pathname); $('#adm').hidden = !on; document.documentElement.style.overflow = on ? 'hidden' : ''; };
   addEventListener('hashchange', route); addEventListener('popstate', route); route();
 })();
 </script>
