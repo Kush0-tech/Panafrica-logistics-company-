@@ -497,6 +497,9 @@ footer{padding-block:44px 56px}
       <h3 style="margin:26px 0 6px">Videos</h3>
       <p style="margin-bottom:14px;color:var(--dim)">Replace any looping video (up to 40 MB, MP4 recommended). Autoplay stays on.</p>
       <div class="slots" id="vslots"></div>
+      <h3 style="margin:26px 0 6px">Scroll animations</h3>
+      <p style="margin-bottom:14px;color:var(--dim)">Upload a video and it becomes the scroll animation automatically: the video plays forward as visitors scroll. Use a video of about 5 to 10 seconds (under 120 MB). The hero is portrait, the other is wide.</p>
+      <div class="slots" id="sqs"></div>
       <div style="margin:26px 0"><button class="btn ghost" id="admOut" type="button">Sign out and forget passcode on this device</button></div>
       <div class="msg" id="amsg"></div>
     </div>
@@ -597,12 +600,15 @@ footer{padding-block:44px 56px}
 
   /* frame sequences: fetched and decoded to bitmaps up front, drawn with a crossfade, so scrubbing never decodes mid-scroll */
   const mobile = matchMedia('(max-width: 860px)').matches;
+  const cfgP = fetch('/api/content', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const seq = (dir, n, cv, step, opts = {}) => {
     const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, ids = []; for (let i = 0; i < n; i += step) ids.push(i + 1);
     const bm = new Array(ids.length); let started = false, ready = false, last = -1, done = 0;
     const load = async () => {
+      let urlFor = k => `/assets/${dir}/${dir}${String(ids[k]).padStart(3, '0')}.webp`;
+      try { const o = opts.key && ((await cfgP).seq || {})[opts.key]; if (o && o.n > 1) { const u1 = `/api/media/${o.p}001?v=${o.v}`; if ((await fetch(u1, { method: 'HEAD' })).ok) { ids.length = 0; for (let i = 1; i <= o.n; i++) ids.push(i); urlFor = k => `/api/media/${o.p}${String(ids[k]).padStart(3, '0')}?v=${o.v}`; } } } catch (e) {}
       const q = ids.map((_, k) => k);
-      const w = async () => { while (q.length) { const k = q.shift(); try { const r = await fetch(`/assets/${dir}/${dir}${String(ids[k]).padStart(3, '0')}.webp`); bm[k] = await createImageBitmap(await r.blob(), opts.resize || {}); } catch (e) {} done++; if (k === 0) last = -1; } };
+      const w = async () => { while (q.length) { const k = q.shift(); try { const r = await fetch(urlFor(k)); bm[k] = await createImageBitmap(await r.blob(), opts.resize || {}); } catch (e) {} done++; if (k === 0) last = -1; } };
       await Promise.all([w(), w(), w(), w(), w(), w()]); ready = true; last = -1; if (opts.onReady) opts.onReady();
     };
     return {
@@ -618,8 +624,8 @@ footer{padding-block:44px 56px}
   };
   const hc = $('#hc'), xc = $('#xc');
   if (mobile) { xc.width = 516; xc.height = 301; }
-  const heroSeq = seq(mobile ? 'hm' : 'hd', 195, hc, 1, { onReady: () => { $('#hint').textContent = 'Scroll to play'; } });
-  const exSeq = seq('x', 73, xc, mobile ? 2 : 1, mobile ? { resize: { resizeWidth: 516, resizeHeight: 301 } } : {});
+  const heroSeq = seq(mobile ? 'hm' : 'hd', 195, hc, 1, { key: 'hero', onReady: () => { $('#hint').textContent = 'Scroll to play'; } });
+  const exSeq = seq('x', 73, xc, mobile ? 2 : 1, Object.assign({ key: 'x' }, mobile ? { resize: { resizeWidth: 516, resizeHeight: 301 } } : {}));
   heroSeq.start(); exSeq.start();
 
   /* Pexels: Amos Getanda, free-use African wide-load truck photo (photo 36298868). */
@@ -829,6 +835,50 @@ footer{padding-block:44px 56px}
   const buildVSlots = () => {
     $('#vslots').innerHTML = VSLOTS.map(([n, nm]) => `<div class="glass slot"><video muted loop playsinline autoplay preload="metadata" data-vprev="${n}" src="${vSrc('loop-' + n)}"></video><div class="nm">${nm}</div><div class="row"><label class="btn" for="vu-${n}">Replace</label><input id="vu-${n}" type="file" accept="video/*" data-vup="${n}"><button class="btn ghost" type="button" data-vreset="${n}">Reset</button></div></div>`).join('');
   };
+  const SQ = [['hero', 'Hero animation (top of the page)', 'sh-', 360, 640], ['x', 'Inside every load animation', 'sx-', 688, 402]];
+  const pad3 = i => String(i).padStart(3, '0');
+  const buildSq = () => { $('#sqs').innerHTML = SQ.map(([k, nm]) => { const o = (contentNow.seq || {})[k]; return `<div class="glass slot"><div class="nm">${nm}</div><div class="msg">${o ? 'Your video (' + o.n + ' frames)' : 'Original animation'}</div><div class="row"><label class="btn" for="sq-${k}">Upload video</label><input id="sq-${k}" type="file" accept="video/*" data-sq="${k}"><button class="btn ghost" type="button" data-sqreset="${k}">Reset</button></div></div>`; }).join(''); };
+  const once = (el, ev) => new Promise((res, rej) => { el.addEventListener(ev, res, { once: true }); el.addEventListener('error', () => rej(new Error('This video could not be read. Try an MP4.')), { once: true }); });
+  const pool = async (n, items, fn) => { const q = [...items]; await Promise.all(Array.from({ length: n }, async () => { while (q.length) await fn(q.shift()); })); };
+  $('#sqs').addEventListener('change', async e => {
+    const k = e.target.dataset.sq, f = e.target.files && e.target.files[0]; if (!k || !f) return;
+    const [, nm, p, W, H] = SQ.find(x => x[0] === k);
+    try {
+      if (!apiOK) throw new Error('Scroll animations need live mode (unlock with the real passcode).');
+      if (f.size > 120 * 1024 * 1024) throw new Error('Video is over 120 MB. Use a shorter one.');
+      amsg('Reading video...');
+      const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = URL.createObjectURL(f);
+      await once(v, 'loadedmetadata'); const d = v.duration, vw = v.videoWidth, vh = v.videoHeight;
+      if (!isFinite(d) || !vw || !vh) throw new Error('This video could not be read. Try an MP4.');
+      const N = Math.max(24, Math.min(120, Math.round(d * 20))), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const cx = cv.getContext('2d');
+      const sc = Math.max(W / vw, H / vh), dw = vw * sc, dh = vh * sc, frames = []; let up = 0;
+      for (let i = 0; i < N; i++) {
+        v.currentTime = Math.min(Math.max(0, d - .05), d * i / (N - 1)); await once(v, 'seeked');
+        cx.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        frames.push(await new Promise(r => cv.toBlob(r, 'image/jpeg', .78)));
+        amsg(`Preparing frames ${i + 1} of ${N}...`);
+      }
+      await pool(4, frames.map((b, i) => [b, i]), async ([b, i]) => {
+        const r = await fetch(`/api/media/${p}${pad3(i + 1)}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'image/jpeg' }, body: b });
+        if (!r.ok) throw new Error(r.status === 401 ? 'Wrong admin token.' : 'Upload failed.'); amsg(`Uploading ${++up} of ${N}...`);
+      });
+      const old = (contentNow.seq || {})[k]; if (old && old.n > N) await pool(4, Array.from({ length: old.n - N }, (_, j) => N + 1 + j), i => fetch(`/api/media/${p}${pad3(i)}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } }).catch(() => {}));
+      await saveContent({ ...contentNow, seq: { ...(contentNow.seq || {}), [k]: { p, n: N, v: Date.now().toString(36) } } });
+      buildSq(); amsg(nm + ' updated. Reload the site to see it.');
+      URL.revokeObjectURL(v.src);
+    } catch (err) { amsg(err.message || 'Could not make the animation.'); }
+    e.target.value = '';
+  });
+  $('#sqs').addEventListener('click', async e => {
+    const k = e.target.dataset.sqreset; if (!k) return;
+    const o = (contentNow.seq || {})[k]; if (!o) { amsg('Already using the original animation.'); return; }
+    try {
+      const seqs = { ...(contentNow.seq || {}) }; delete seqs[k];
+      await saveContent({ ...contentNow, seq: seqs });
+      await pool(4, Array.from({ length: o.n }, (_, j) => j + 1), i => fetch(`/api/media/${o.p}${pad3(i)}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } }).catch(() => {}));
+      buildSq(); amsg('Original animation restored. Reload the site.');
+    } catch (err) { amsg(err.message || 'Could not reset.'); }
+  });
   $('#vslots').addEventListener('change', async e => {
     const n = e.target.dataset.vup, f = e.target.files && e.target.files[0]; if (!n || !f) return;
     try {
@@ -914,7 +964,7 @@ footer{padding-block:44px 56px}
     } catch (e) { if (v !== CONFIG.previewPasscode) { $('#gmsg').textContent = 'Cannot reach the admin server.'; return; } }
     if (!live && v !== CONFIG.previewPasscode) { $('#gmsg').textContent = 'Wrong passcode.'; return; }
     if (live) apiOK = true;
-    token = v; $('#gate').hidden = true; $('#panel').hidden = false; buildSlots(); buildVSlots(); buildTexts(); buildGal();
+    token = v; $('#gate').hidden = true; $('#panel').hidden = false; buildSlots(); buildVSlots(); buildSq(); buildTexts(); buildGal();
     try { localStorage.setItem('pa-admin', v); } catch (e) {}
   });
   $('#admOut').addEventListener('click', () => { try { localStorage.removeItem('pa-admin'); } catch (e) {} token = ''; $('#tok').value = ''; $('#panel').hidden = true; $('#gate').hidden = false; $('#gmsg').textContent = 'Signed out.'; });
