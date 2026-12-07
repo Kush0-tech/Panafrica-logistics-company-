@@ -261,6 +261,7 @@ footer{padding-block:44px 56px}
 .slot .row{display:flex;gap:8px;flex-wrap:wrap}
 .slot .btn{padding:.5rem .8rem;font-size:.82rem}
 .slot input{display:none}
+.slot video{width:100%;aspect-ratio:9/12;object-fit:cover;border-radius:14px;background:#000}
 .msg{font-size:.85rem;min-height:1.3em;color:var(--red);font-weight:600}
 
 @media (max-width:860px){
@@ -438,7 +439,7 @@ footer{padding-block:44px 56px}
           <p>Secretary: <span data-k="secPhone">078 345 3077</span></p>
           <a data-k="address" href="https://www.google.com/maps/search/?api=1&query=19715+Kelvin+East+Bulawayo" target="_blank" rel="noopener">19715 Kelvin East, Bulawayo</a>
         </div>
-        <div class="socials" id="socials"><a href="#" data-social="instagram">Instagram</a></div>
+        <div class="socials" id="socials"><a href="#" data-social="instagram">Instagram</a><a href="#" data-social="facebook">Facebook</a></div>
         <figure class="clip" style="margin-top:26px"><video class="loop" src="/assets/loop-sunset.mp4" poster="/assets/sunset.jpg" muted loop playsinline autoplay preload="none" aria-label="PanAfrica truck on the highway"></video></figure>
       </div>
       <form class="glass quote rv" id="quoteForm" aria-label="Request a quote">
@@ -488,6 +489,10 @@ footer{padding-block:44px 56px}
       <div class="gal" id="gal"></div>
       <h3 style="margin:8px 0 14px">Pictures</h3>
       <div class="slots" id="slots"></div>
+      <h3 style="margin:26px 0 6px">Videos</h3>
+      <p style="margin-bottom:14px;color:var(--dim)">Replace any looping video (up to 40 MB, MP4 recommended). Autoplay stays on.</p>
+      <div class="slots" id="vslots"></div>
+      <div style="margin:26px 0"><button class="btn ghost" id="admOut" type="button">Sign out and forget passcode on this device</button></div>
       <div class="msg" id="amsg"></div>
     </div>
   </div>
@@ -505,7 +510,7 @@ footer{padding-block:44px 56px}
   scrollTo(0, 0);
   /* EDIT: WhatsApp number (country code, no +), socials, preview-mode admin passcode */
   const CONFIG = { whatsapp: '263781357998', previewPasscode: 'panaafrica',
-    social: { instagram: 'https://instagram.com/panafricalogistics' } };
+    social: { instagram: 'https://www.instagram.com/panafrica_logistics', facebook: 'https://www.facebook.com/PanAfricaAt' } };
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -728,7 +733,7 @@ footer{padding-block:44px 56px}
     const d = INFO[k]; if (!d) return; lastFocus = document.activeElement;
     const items = ((contentNow.gallery || {})[k] || []).filter(x => x && x.id);
     $('#mTitle').textContent = d[0]; $('#mImg').hidden = !d[1]; mVid.hidden = !d[2]; $('.m-media').hidden = !!items.length || (!d[1] && !d[2]); mGal.hidden = true; if (d[1]) { $('#mImg').src = slotSrc(d[1]); $('#mImg').alt = d[0]; }
-    $('#mText').innerHTML = typeof d[3] === 'function' ? d[3]() : d[3]; if (d[2] && !items.length) { mVid.poster = slotSrc(d[1]); mVid.src = `/assets/${d[2]}.mp4`; } modal.hidden = false; root.style.overflow = 'hidden'; if (items.length) showGallery(items); else if (d[2]) mVid.play().catch(() => {}); $('#mX').focus();
+    $('#mText').innerHTML = typeof d[3] === 'function' ? d[3]() : d[3]; if (d[2] && !items.length) { mVid.poster = slotSrc(d[1]); mVid.src = vSrc(d[2]); } modal.hidden = false; root.style.overflow = 'hidden'; if (items.length) showGallery(items); else if (d[2]) mVid.play().catch(() => {}); $('#mX').focus();
   };
   const closeInfo = () => { modal.hidden = true; stopG(); track.innerHTML = ''; mVid.pause(); mVid.removeAttribute('src'); mVid.load(); root.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
   $$('.mcard[data-info]').forEach(c => { const m = document.createElement('span'); m.className = 'more'; m.textContent = 'Details +'; c.appendChild(m); });
@@ -737,14 +742,19 @@ footer{padding-block:44px 56px}
   $('#mX').addEventListener('click', closeInfo);
 
   /* ---------- Admin: replace pictures ---------- */
-  const SLOTS = [['road','Road truck'],['wheels','Wheels'],['cab','Cab'],['warehouse','Warehouse'],['scan','Scanning parcels'],['scan2','Scanning close-up'],['worker','Team member'],['driver','Driver delivering'],['aerial','Aerial depot'],['sunset','Sunset highway']];
+  const SLOTS = [['road','Road truck'],['wheels','Wheels'],['cab','Cab'],['warehouse','Warehouse'],['scan','Scanning parcels'],['scan2','Scanning close-up'],['worker','Team member'],['driver','Driver delivering'],['aerial','Aerial depot'],['sunset','Sunset highway'],['bricks','Bricks'],['cement','Cement'],['windows','Windows'],['materials','Building materials']];
+  const VSLOTS = [['aerial','Aerial depot loop'],['warehouse','Warehouse loop'],['sunset','Sunset road loop'],['team','Team delivery loop']];
+  const ORIG = {}; $$('[data-slot]').forEach(i => { if (!(i.dataset.slot in ORIG)) ORIG[i.dataset.slot] = i.getAttribute('src'); });
+  const VOVR = {}; $$('video[src^="/assets/loop-"]').forEach(v => { const m = v.getAttribute('src').match(/loop-([a-z0-9]+)\.mp4/); if (m) v.dataset.vslot = m[1]; });
+  const setVid = (n, url) => { if (url) VOVR['loop-' + n] = url; else delete VOVR['loop-' + n]; $$(`video[data-vslot="${n}"]`).forEach(v => { v.src = url || `/assets/loop-${n}.mp4`; v.load(); }); };
+  const vSrc = n => VOVR[n] || `/assets/${n}.mp4`;
   let apiOK = false, token = '';
   const setSlot = (id, url) => $$(`[data-slot="${id}"]`).forEach(i => i.src = url);
   const idb = () => new Promise((res, rej) => { const r = indexedDB.open('pana', 1); r.onupgradeneeded = () => r.result.createObjectStore('m'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   const idbDo = async (mode, fn) => { const db = await idb(); return new Promise((res, rej) => { const tx = db.transaction('m', mode), q = fn(tx.objectStore('m')); tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error); }); };
   (async () => {
-    try { const r = await fetch('/api/media', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); apiOK = true; Object.entries(j.slots || {}).forEach(([k, v]) => setSlot(k, `/api/media/${k}?v=${encodeURIComponent(v)}`)); } } catch (e) {}
-    if (!apiOK) { try { for (const [id] of SLOTS) { const b = await idbDo('readonly', s => s.get(id)); if (b) setSlot(id, URL.createObjectURL(b)); } } catch (e) {} }
+    try { const r = await fetch('/api/media', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); apiOK = true; Object.entries(j.slots || {}).forEach(([k, v]) => { const u = `/api/media/${k}?v=${encodeURIComponent(v)}`; if (k.startsWith('v-')) setVid(k.slice(2), u); else setSlot(k, u); }); } } catch (e) {}
+    if (!apiOK) { try { for (const [id] of SLOTS) { const b = await idbDo('readonly', s => s.get(id)); if (b) setSlot(id, URL.createObjectURL(b)); } for (const [n] of VSLOTS) { const b = await idbDo('readonly', s => s.get('v-' + n)); if (b) setVid(n, URL.createObjectURL(b)); } } catch (e) {} }
   })();
   const shrink = async f => { const bm = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bm.width, bm.height)), c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); return new Promise(r => c.toBlob(r, 'image/jpeg', .85)); };
   const amsg = t => $('#amsg').textContent = t;
@@ -752,6 +762,25 @@ footer{padding-block:44px 56px}
     $('#mode').textContent = apiOK ? 'Live mode: replacements publish for every visitor' : 'Preview mode: replacements show on this device only';
     $('#slots').innerHTML = SLOTS.map(([id, nm]) => `<div class="glass slot"><img data-slot="${id}" src="${($('[data-slot="' + id + '"]') || {}).src || '/assets/' + id + '.jpg'}" alt="${nm}"><div class="nm">${nm}</div><div class="row"><label class="btn" for="up-${id}">Replace</label><input id="up-${id}" type="file" accept="image/*" data-up="${id}"><button class="btn ghost" type="button" data-reset="${id}">Reset</button></div></div>`).join('');
   };
+  const buildVSlots = () => {
+    $('#vslots').innerHTML = VSLOTS.map(([n, nm]) => `<div class="glass slot"><video muted loop playsinline autoplay preload="metadata" data-vprev="${n}" src="${vSrc('loop-' + n)}"></video><div class="nm">${nm}</div><div class="row"><label class="btn" for="vu-${n}">Replace</label><input id="vu-${n}" type="file" accept="video/*" data-vup="${n}"><button class="btn ghost" type="button" data-vreset="${n}">Reset</button></div></div>`).join('');
+  };
+  $('#vslots').addEventListener('change', async e => {
+    const n = e.target.dataset.vup, f = e.target.files && e.target.files[0]; if (!n || !f) return;
+    try {
+      if (f.size > 40 * 1024 * 1024) throw new Error(f.name + ' is over 40 MB. Use a shorter or smaller video.');
+      amsg('Uploading video...');
+      if (apiOK) { const r = await fetch(`/api/media/v-${n}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + token, 'Content-Type': f.type || 'video/mp4' }, body: f }); if (!r.ok) throw new Error(r.status === 401 ? 'Wrong admin token.' : 'Upload failed.'); }
+      else await idbDo('readwrite', st => st.put(f, 'v-' + n));
+      setVid(n, URL.createObjectURL(f)); buildVSlots(); amsg('Video updated. ' + (apiOK ? 'Live for all visitors.' : 'Visible on this device.'));
+    } catch (err) { amsg(err.message || 'Could not update this video.'); }
+    e.target.value = '';
+  });
+  $('#vslots').addEventListener('click', async e => {
+    const n = e.target.dataset.vreset; if (!n) return;
+    try { if (apiOK) await fetch(`/api/media/v-${n}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } }); else await idbDo('readwrite', st => st.delete('v-' + n)); } catch (err) {}
+    setVid(n, ''); buildVSlots(); amsg('Original video restored.');
+  });
   $('#slots').addEventListener('change', async e => {
     const id = e.target.dataset.up, f = e.target.files && e.target.files[0]; if (!id || !f) return;
     try {
@@ -765,7 +794,7 @@ footer{padding-block:44px 56px}
   $('#slots').addEventListener('click', async e => {
     const id = e.target.dataset.reset; if (!id) return;
     try { if (apiOK) await fetch(`/api/media/${id}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } }); else await idbDo('readwrite', s => s.delete(id)); } catch (err) {}
-    setSlot(id, `/assets/${id}.jpg`); amsg('Original picture restored.');
+    setSlot(id, ORIG[id] || `/assets/${id}.jpg`); amsg('Original picture restored.');
   });
   /* ---------- Admin: ordered photos and videos per detail window ---------- */
   const saveContent = async c => {
@@ -816,13 +845,15 @@ footer{padding-block:44px 56px}
     try {
       const r = await fetch('/api/content', { method: 'POST', headers: { Authorization: 'Bearer ' + v } });
       if (r.ok) live = true;
-      else if (r.status === 401) { $('#gmsg').textContent = 'Wrong passcode.'; return; }
+      else if (r.status === 401) { try { localStorage.removeItem('pa-admin'); } catch (e) {} $('#gmsg').textContent = 'Wrong passcode.'; return; }
       else if (v !== CONFIG.previewPasscode) { const why = await r.text().catch(() => ''); $('#gmsg').textContent = r.status === 503 ? (why || 'Admin is not configured: set ADMIN_TOKEN and the MEDIA binding, then redeploy.') : 'Admin server error (HTTP ' + r.status + '). ' + why.slice(0, 120); return; }
     } catch (e) { if (v !== CONFIG.previewPasscode) { $('#gmsg').textContent = 'Cannot reach the admin server.'; return; } }
     if (!live && v !== CONFIG.previewPasscode) { $('#gmsg').textContent = 'Wrong passcode.'; return; }
     if (live) apiOK = true;
-    token = v; $('#gate').hidden = true; $('#panel').hidden = false; buildSlots(); buildTexts(); buildGal();
+    token = v; $('#gate').hidden = true; $('#panel').hidden = false; buildSlots(); buildVSlots(); buildTexts(); buildGal();
+    try { localStorage.setItem('pa-admin', v); } catch (e) {}
   });
+  $('#admOut').addEventListener('click', () => { try { localStorage.removeItem('pa-admin'); } catch (e) {} token = ''; $('#tok').value = ''; $('#panel').hidden = true; $('#gate').hidden = false; $('#gmsg').textContent = 'Signed out.'; });
   $('#tok').addEventListener('keydown', e => { if (e.key === 'Enter') $('#unlock').click(); });
   /* ---------- Words, contacts and sections (admin editable, shown to every visitor) ---------- */
   const KEYS = [['ceoName', 'CEO name'], ['ceoPhone', 'CEO phone (full number)'], ['secName', 'Secretary name'], ['secPhone', 'Secretary phone'], ['mgrName', 'Manager name'], ['mgrPhone', 'Manager phone'], ['address', 'Address'], ['familyIntro', 'Family section sentence'], ['whatsapp', 'WhatsApp number (digits with country code, no +)']];
@@ -877,7 +908,7 @@ footer{padding-block:44px 56px}
     } catch (e) { msg(e.message || 'Could not save.'); }
   });
 
-    const route = () => { const on = /^\/admin\/?$/.test(location.pathname); $('#adm').hidden = !on; document.documentElement.style.overflow = on ? 'hidden' : ''; };
+    const route = () => { const on = /^\/admin\/?$/.test(location.pathname); $('#adm').hidden = !on; document.documentElement.style.overflow = on ? 'hidden' : ''; if (on && !token) { try { const sv = localStorage.getItem('pa-admin'); if (sv) { $('#tok').value = sv; $('#unlock').click(); } } catch (e) {} } };
   addEventListener('hashchange', route); addEventListener('popstate', route); route();
 })();
 </script>
